@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: rogue
+  namespace: zt-shop
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: rogue
+  namespace: zt-shop
+  labels:
+    app: frontend
+spec:
+  serviceAccountName: rogue
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 100
+  containers:
+    - name: rogue
+      image: curlimages/curl:8.7.1
+      command: ["sleep", "infinity"]
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop: ["ALL"]

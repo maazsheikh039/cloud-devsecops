@@ -1,0 +1,31 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: zt-dedicated-serviceaccount
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: require-named-sa
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["zt-shop"]
+      validate:
+        message: "Pods must run with a dedicated ServiceAccount, not 'default'."
+        pattern:
+          spec:
+            serviceAccountName: "!default"
+    - name: require-app-label
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["zt-shop"]
+      validate:
+        message: "Pods must carry a non-empty 'app' label."
+        pattern:
+          metadata:
+            labels:
+              app: "?*"

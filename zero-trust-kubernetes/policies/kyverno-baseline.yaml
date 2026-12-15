@@ -1,0 +1,81 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: zt-disallow-privileged
+  annotations:
+    policies.kyverno.io/description: "No privileged containers in zt-shop (NIST 800-207 tenet 5)."
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: no-privileged
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["zt-shop"]
+      validate:
+        message: "Privileged containers are not allowed in zero trust namespace zt-shop."
+        pattern:
+          spec:
+            =(initContainers):
+              =(securityContext):
+                =(privileged): "false"
+            containers:
+              =(securityContext):
+                =(privileged): "false"
+---
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: zt-no-privilege-escalation
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: require-ape-false
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["zt-shop"]
+      validate:
+        message: "Every container must set securityContext.allowPrivilegeEscalation=false."
+        pattern:
+          spec:
+            containers:
+              securityContext:
+                allowPrivilegeEscalation: "false"
+---
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: zt-pinned-images
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: require-tag
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["zt-shop"]
+      validate:
+        message: "Images must use an explicit tag."
+        pattern:
+          spec:
+            containers:
+              image: "*:*"
+    - name: disallow-latest
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["zt-shop"]
+      validate:
+        message: "The ':latest' tag is mutable and is forbidden."
+        pattern:
+          spec:
+            containers:
+              image: "!*:latest"

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "P01",
+    "control": "Allowed flow frontend->orders",
+    "expected": "200",
+    "actual": "",
+    "pass": false
+  },
+  {
+    "id": "P02",
+    "control": "Segmentation frontend->payments blocked",
+    "expected": "000",
+    "actual": "",
+    "pass": false
+  },
+  {
+    "id": "P03",
+    "control": "Segmentation untrusted ns blocked",
+    "expected": "000",
+    "actual": "",
+    "pass": false
+  },
+  {
+    "id": "P04",
+    "control": "Allowed flow orders-worker->payments",
+    "expected": "200",
+    "actual": "",
+    "pass": false
+  },
+  {
+    "id": "P05",
+    "control": "Identity authz rejects spoofed label",
+    "expected": "403",
+    "actual": "",
+    "pass": false
+  },
+  {
+    "id": "P06",
+    "control": "mTLS with workload identity observed",
+    "expected": "yes",
+    "actual": "no",
+    "pass": false
+  },
+  {
+    "id": "P07",
+    "control": "Admission blocks non-compliant pod",
+    "expected": "blocked",
+    "actual": "admitted",
+    "pass": false
+  },
+  {
+    "id": "P08",
+    "control": "Vault login with orders identity",
+    "expected": "token",
+    "actual": "error",
+    "pass": false
+  },
+  {
+    "id": "P09",
+    "control": "Vault rejects foreign identity",
+    "expected": "denied",
+    "actual": "token",
+    "pass": false
+  },
+  {
+    "id": "P10",
+    "control": "OIDC: no token rejected",
+    "expected": "401",
+    "actual": "502",
+    "pass": false
+  },
+  {
+    "id": "P11",
+    "control": "OIDC: admin group member allowed",
+    "expected": "200",
+    "actual": "502",
+    "pass": false
+  },
+  {
+    "id": "P12",
+    "control": "OIDC: non-member denied",
+    "expected": "403",
+    "actual": "502",
+    "pass": false
+  }
+]
