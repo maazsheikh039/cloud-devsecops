@@ -1,0 +1,7 @@
+maxauthtries 3
+clientalivecountmax 2
+permitrootlogin no
+x11forwarding no
+allowtcpforwarding no
+allowagentforwarding no
+loglevel VERBOSE

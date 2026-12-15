@@ -1,0 +1,1088 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "passed_checks": [
+            {
+                "check_id": "CKV_AWS_25",
+                "bc_check_id": "BC_AWS_NETWORKING_2",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389",
+                "check_result": {
+                    "result": "PASSED",
+                    "evaluated_keys": []
+                },
+                "code_block": [
+                    [
+                        40,
+                        "resource \"aws_security_group\" \"bastion\" {\n"
+                    ],
+                    [
+                        41,
+                        "  name        = \"bastion-sg\"\n"
+                    ],
+                    [
+                        42,
+                        "  description = \"Bastion access\"\n"
+                    ],
+                    [
+                        43,
+                        "  vpc_id      = \"vpc-0123456789abcdef0\"\n"
+                    ],
+                    [
+                        44,
+                        "\n"
+                    ],
+                    [
+                        45,
+                        "  ingress {\n"
+                    ],
+                    [
+                        46,
+                        "    description = \"SSH\"\n"
+                    ],
+                    [
+                        47,
+                        "    from_port   = 22\n"
+                    ],
+                    [
+                        48,
+                        "    to_port     = 22\n"
+                    ],
+                    [
+                        49,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        50,
+                        "    cidr_blocks = [\"0.0.0.0/0\"] # TODO (remediate): restrict to the corporate range 10.20.0.0/16\n"
+                    ],
+                    [
+                        51,
+                        "  }\n"
+                    ],
+                    [
+                        52,
+                        "\n"
+                    ],
+                    [
+                        53,
+                        "  egress {\n"
+                    ],
+                    [
+                        54,
+                        "    description = \"All outbound\"\n"
+                    ],
+                    [
+                        55,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        56,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        57,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        58,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        59,
+                        "  }\n"
+                    ],
+                    [
+                        60,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/baseline/main.tf",
+                "repo_file_path": "/iac/baseline/main.tf",
+                "file_line_range": [
+                    40,
+                    60
+                ],
+                "resource": "aws_security_group.bastion",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress3389",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-2",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/baseline/main.tf"
+            }
+        ],
+        "failed_checks": [
+            {
+                "check_id": "CKV_AWS_13",
+                "bc_check_id": "BC_AWS_IAM_10",
+                "check_name": "Ensure IAM password policy prevents password reuse",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "password_reuse_prevention"
+                    ]
+                },
+                "code_block": [
+                    [
+                        15,
+                        "resource \"aws_iam_account_password_policy\" \"org\" {\n"
+                    ],
+                    [
+                        16,
+                        "  minimum_password_length        = 8 # TODO (remediate): CIS 1.8 requires >= 14\n"
+                    ],
+                    [
+                        17,
+                        "  password_reuse_prevention      = 1 # TODO (remediate): CIS 1.9 - prevent reuse (use 24)\n"
+                    ],
+                    [
+                        18,
+                        "  require_lowercase_characters   = true\n"
+                    ],
+                    [
+                        19,
+                        "  require_uppercase_characters   = true\n"
+                    ],
+                    [
+                        20,
+                        "  require_numbers                = true\n"
+                    ],
+                    [
+                        21,
+                        "  require_symbols                = true\n"
+                    ],
+                    [
+                        22,
+                        "  allow_users_to_change_password = true\n"
+                    ],
+                    [
+                        23,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/baseline/main.tf",
+                "repo_file_path": "/iac/baseline/main.tf",
+                "file_line_range": [
+                    15,
+                    23
+                ],
+                "resource": "aws_iam_account_password_policy.org",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.PasswordPolicyReuse",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/iam-10",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/baseline/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_10",
+                "bc_check_id": "BC_AWS_IAM_9",
+                "check_name": "Ensure IAM password policy requires minimum length of 14 or greater",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "minimum_password_length"
+                    ]
+                },
+                "code_block": [
+                    [
+                        15,
+                        "resource \"aws_iam_account_password_policy\" \"org\" {\n"
+                    ],
+                    [
+                        16,
+                        "  minimum_password_length        = 8 # TODO (remediate): CIS 1.8 requires >= 14\n"
+                    ],
+                    [
+                        17,
+                        "  password_reuse_prevention      = 1 # TODO (remediate): CIS 1.9 - prevent reuse (use 24)\n"
+                    ],
+                    [
+                        18,
+                        "  require_lowercase_characters   = true\n"
+                    ],
+                    [
+                        19,
+                        "  require_uppercase_characters   = true\n"
+                    ],
+                    [
+                        20,
+                        "  require_numbers                = true\n"
+                    ],
+                    [
+                        21,
+                        "  require_symbols                = true\n"
+                    ],
+                    [
+                        22,
+                        "  allow_users_to_change_password = true\n"
+                    ],
+                    [
+                        23,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/baseline/main.tf",
+                "repo_file_path": "/iac/baseline/main.tf",
+                "file_line_range": [
+                    15,
+                    23
+                ],
+                "resource": "aws_iam_account_password_policy.org",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.PasswordPolicyLength",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/iam-9-1",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/baseline/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_62",
+                "bc_check_id": "BC_AWS_IAM_47",
+                "check_name": "Ensure IAM policies that allow full \"*-*\" administrative privileges are not created",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy",
+                        "inline_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        26,
+                        "resource \"aws_iam_policy\" \"ops_admin\" {\n"
+                    ],
+                    [
+                        27,
+                        "  name        = \"ops-admin\"\n"
+                    ],
+                    [
+                        28,
+                        "  description = \"Operations team policy\"\n"
+                    ],
+                    [
+                        29,
+                        "  policy = jsonencode({\n"
+                    ],
+                    [
+                        30,
+                        "    Version = \"2012-10-17\"\n"
+                    ],
+                    [
+                        31,
+                        "    Statement = [{\n"
+                    ],
+                    [
+                        32,
+                        "      Effect   = \"Allow\"\n"
+                    ],
+                    [
+                        33,
+                        "      Action   = \"*\" # TODO (remediate): least privilege - list only the needed actions\n"
+                    ],
+                    [
+                        34,
+                        "      Resource = \"*\" # TODO (remediate): scope to specific ARNs\n"
+                    ],
+                    [
+                        35,
+                        "    }]\n"
+                    ],
+                    [
+                        36,
+                        "  })\n"
+                    ],
+                    [
+                        37,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/baseline/main.tf",
+                "repo_file_path": "/iac/baseline/main.tf",
+                "file_line_range": [
+                    26,
+                    37
+                ],
+                "resource": "aws_iam_policy.ops_admin",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMAdminPolicyDocument",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-iam-45",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/baseline/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_24",
+                "bc_check_id": "BC_AWS_NETWORKING_1",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "ingress/[0]/from_port",
+                        "ingress/[0]/to_port",
+                        "ingress/[0]/cidr_blocks",
+                        "ingress/[0]/ipv6_cidr_blocks"
+                    ]
+                },
+                "code_block": [
+                    [
+                        40,
+                        "resource \"aws_security_group\" \"bastion\" {\n"
+                    ],
+                    [
+                        41,
+                        "  name        = \"bastion-sg\"\n"
+                    ],
+                    [
+                        42,
+                        "  description = \"Bastion access\"\n"
+                    ],
+                    [
+                        43,
+                        "  vpc_id      = \"vpc-0123456789abcdef0\"\n"
+                    ],
+                    [
+                        44,
+                        "\n"
+                    ],
+                    [
+                        45,
+                        "  ingress {\n"
+                    ],
+                    [
+                        46,
+                        "    description = \"SSH\"\n"
+                    ],
+                    [
+                        47,
+                        "    from_port   = 22\n"
+                    ],
+                    [
+                        48,
+                        "    to_port     = 22\n"
+                    ],
+                    [
+                        49,
+                        "    protocol    = \"tcp\"\n"
+                    ],
+                    [
+                        50,
+                        "    cidr_blocks = [\"0.0.0.0/0\"] # TODO (remediate): restrict to the corporate range 10.20.0.0/16\n"
+                    ],
+                    [
+                        51,
+                        "  }\n"
+                    ],
+                    [
+                        52,
+                        "\n"
+                    ],
+                    [
+                        53,
+                        "  egress {\n"
+                    ],
+                    [
+                        54,
+                        "    description = \"All outbound\"\n"
+                    ],
+                    [
+                        55,
+                        "    from_port   = 0\n"
+                    ],
+                    [
+                        56,
+                        "    to_port     = 0\n"
+                    ],
+                    [
+                        57,
+                        "    protocol    = \"-1\"\n"
+                    ],
+                    [
+                        58,
+                        "    cidr_blocks = [\"0.0.0.0/0\"]\n"
+                    ],
+                    [
+                        59,
+                        "  }\n"
+                    ],
+                    [
+                        60,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/baseline/main.tf",
+                "repo_file_path": "/iac/baseline/main.tf",
+                "file_line_range": [
+                    40,
+                    60
+                ],
+                "resource": "aws_security_group.bastion",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress22",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/baseline/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_7",
+                "bc_check_id": "BC_AWS_LOGGING_8",
+                "check_name": "Ensure rotation for customer created CMKs is enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "enable_key_rotation"
+                    ]
+                },
+                "code_block": [
+                    [
+                        63,
+                        "resource \"aws_kms_key\" \"logs\" {\n"
+                    ],
+                    [
+                        64,
+                        "  description         = \"CloudTrail log encryption\"\n"
+                    ],
+                    [
+                        65,
+                        "  enable_key_rotation = false # TODO (remediate)\n"
+                    ],
+                    [
+                        66,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/baseline/main.tf",
+                "repo_file_path": "/iac/baseline/main.tf",
+                "file_line_range": [
+                    63,
+                    66
+                ],
+                "resource": "aws_kms_key.logs",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.KMSRotation",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-8",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/baseline/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_56",
+                "bc_check_id": "BC_AWS_S3_22",
+                "check_name": "Ensure S3 bucket has 'restrict_public_buckets' enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "restrict_public_buckets"
+                    ]
+                },
+                "code_block": [
+                    [
+                        73,
+                        "resource \"aws_s3_bucket_public_access_block\" \"trail\" {\n"
+                    ],
+                    [
+                        74,
+                        "  bucket                  = aws_s3_bucket.trail.id\n"
+                    ],
+                    [
+                        75,
+                        "  block_public_acls       = false # TODO (remediate)\n"
+                    ],
+                    [
+                        76,
+                        "  block_public_policy     = false # TODO (remediate)\n"
+                    ],
+                    [
+                        77,
+                        "  ignore_public_acls      = false # TODO (remediate)\n"
+                    ],
+                    [
+                        78,
+                        "  restrict_public_buckets = false # TODO (remediate)\n"
+                    ],
+                    [
+                        79,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/baseline/main.tf",
+                "repo_file_path": "/iac/baseline/main.tf",
+                "file_line_range": [
+                    73,
+                    79
+                ],
+                "resource": "aws_s3_bucket_public_access_block.trail",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3RestrictPublicBuckets",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-22",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/baseline/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_55",
+                "bc_check_id": "BC_AWS_S3_21",
+                "check_name": "Ensure S3 bucket has ignore public ACLs enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "ignore_public_acls"
+                    ]
+                },
+                "code_block": [
+                    [
+                        73,
+                        "resource \"aws_s3_bucket_public_access_block\" \"trail\" {\n"
+                    ],
+                    [
+                        74,
+                        "  bucket                  = aws_s3_bucket.trail.id\n"
+                    ],
+                    [
+                        75,
+                        "  block_public_acls       = false # TODO (remediate)\n"
+                    ],
+                    [
+                        76,
+                        "  block_public_policy     = false # TODO (remediate)\n"
+                    ],
+                    [
+                        77,
+                        "  ignore_public_acls      = false # TODO (remediate)\n"
+                    ],
+                    [
+                        78,
+                        "  restrict_public_buckets = false # TODO (remediate)\n"
+                    ],
+                    [
+                        79,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/baseline/main.tf",
+                "repo_file_path": "/iac/baseline/main.tf",
+                "file_line_range": [
+                    73,
+                    79
+                ],
+                "resource": "aws_s3_bucket_public_access_block.trail",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3IgnorePublicACLs",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-21",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/baseline/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_54",
+                "bc_check_id": "BC_AWS_S3_20",
+                "check_name": "Ensure S3 bucket has block public policy enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "block_public_policy"
+                    ]
+                },
+                "code_block": [
+                    [
+                        73,
+                        "resource \"aws_s3_bucket_public_access_block\" \"trail\" {\n"
+                    ],
+                    [
+                        74,
+                        "  bucket                  = aws_s3_bucket.trail.id\n"
+                    ],
+                    [
+                        75,
+                        "  block_public_acls       = false # TODO (remediate)\n"
+                    ],
+                    [
+                        76,
+                        "  block_public_policy     = false # TODO (remediate)\n"
+                    ],
+                    [
+                        77,
+                        "  ignore_public_acls      = false # TODO (remediate)\n"
+                    ],
+                    [
+                        78,
+                        "  restrict_public_buckets = false # TODO (remediate)\n"
+                    ],
+                    [
+                        79,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/baseline/main.tf",
+                "repo_file_path": "/iac/baseline/main.tf",
+                "file_line_range": [
+                    73,
+                    79
+                ],
+                "resource": "aws_s3_bucket_public_access_block.trail",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3BlockPublicPolicy",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-20",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/baseline/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_53",
+                "bc_check_id": "BC_AWS_S3_19",
+                "check_name": "Ensure S3 bucket has block public ACLS enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "block_public_acls"
+                    ]
+                },
+                "code_block": [
+                    [
+                        73,
+                        "resource \"aws_s3_bucket_public_access_block\" \"trail\" {\n"
+                    ],
+                    [
+                        74,
+                        "  bucket                  = aws_s3_bucket.trail.id\n"
+                    ],
+                    [
+                        75,
+                        "  block_public_acls       = false # TODO (remediate)\n"
+                    ],
+                    [
+                        76,
+                        "  block_public_policy     = false # TODO (remediate)\n"
+                    ],
+                    [
+                        77,
+                        "  ignore_public_acls      = false # TODO (remediate)\n"
+                    ],
+                    [
+                        78,
+                        "  restrict_public_buckets = false # TODO (remediate)\n"
+                    ],
+                    [
+                        79,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/baseline/main.tf",
+                "repo_file_path": "/iac/baseline/main.tf",
+                "file_line_range": [
+                    73,
+                    79
+                ],
+                "resource": "aws_s3_bucket_public_access_block.trail",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.S3BlockPublicACLs",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-19",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/baseline/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_67",
+                "bc_check_id": "BC_AWS_LOGGING_1",
+                "check_name": "Ensure CloudTrail is enabled in all Regions",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "is_multi_region_trail"
+                    ]
+                },
+                "code_block": [
+                    [
+                        82,
+                        "resource \"aws_cloudtrail\" \"main\" {\n"
+                    ],
+                    [
+                        83,
+                        "  name                       = \"nimbuspay-trail\"\n"
+                    ],
+                    [
+                        84,
+                        "  s3_bucket_name             = aws_s3_bucket.trail.id\n"
+                    ],
+                    [
+                        85,
+                        "  is_multi_region_trail      = false # TODO (remediate)\n"
+                    ],
+                    [
+                        86,
+                        "  enable_log_file_validation = false # TODO (remediate)\n"
+                    ],
+                    [
+                        87,
+                        "  # TODO (remediate): add kms_key_id referencing aws_kms_key.logs.arn\n"
+                    ],
+                    [
+                        88,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/baseline/main.tf",
+                "repo_file_path": "/iac/baseline/main.tf",
+                "file_line_range": [
+                    82,
+                    88
+                ],
+                "resource": "aws_cloudtrail.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.CloudtrailMultiRegion",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-1",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/baseline/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_35",
+                "bc_check_id": "BC_AWS_LOGGING_7",
+                "check_name": "Ensure CloudTrail logs are encrypted at rest using KMS CMKs",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "kms_key_id"
+                    ]
+                },
+                "code_block": [
+                    [
+                        82,
+                        "resource \"aws_cloudtrail\" \"main\" {\n"
+                    ],
+                    [
+                        83,
+                        "  name                       = \"nimbuspay-trail\"\n"
+                    ],
+                    [
+                        84,
+                        "  s3_bucket_name             = aws_s3_bucket.trail.id\n"
+                    ],
+                    [
+                        85,
+                        "  is_multi_region_trail      = false # TODO (remediate)\n"
+                    ],
+                    [
+                        86,
+                        "  enable_log_file_validation = false # TODO (remediate)\n"
+                    ],
+                    [
+                        87,
+                        "  # TODO (remediate): add kms_key_id referencing aws_kms_key.logs.arn\n"
+                    ],
+                    [
+                        88,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/baseline/main.tf",
+                "repo_file_path": "/iac/baseline/main.tf",
+                "file_line_range": [
+                    82,
+                    88
+                ],
+                "resource": "aws_cloudtrail.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.CloudtrailEncryptionWithCMK",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-7",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/baseline/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_36",
+                "bc_check_id": "BC_AWS_LOGGING_2",
+                "check_name": "Ensure CloudTrail log file validation is enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "enable_log_file_validation"
+                    ]
+                },
+                "code_block": [
+                    [
+                        82,
+                        "resource \"aws_cloudtrail\" \"main\" {\n"
+                    ],
+                    [
+                        83,
+                        "  name                       = \"nimbuspay-trail\"\n"
+                    ],
+                    [
+                        84,
+                        "  s3_bucket_name             = aws_s3_bucket.trail.id\n"
+                    ],
+                    [
+                        85,
+                        "  is_multi_region_trail      = false # TODO (remediate)\n"
+                    ],
+                    [
+                        86,
+                        "  enable_log_file_validation = false # TODO (remediate)\n"
+                    ],
+                    [
+                        87,
+                        "  # TODO (remediate): add kms_key_id referencing aws_kms_key.logs.arn\n"
+                    ],
+                    [
+                        88,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/baseline/main.tf",
+                "repo_file_path": "/iac/baseline/main.tf",
+                "file_line_range": [
+                    82,
+                    88
+                ],
+                "resource": "aws_cloudtrail.main",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.CloudtrailLogValidation",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/logging-2",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/baseline/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_3",
+                "bc_check_id": "BC_AWS_GENERAL_3",
+                "check_name": "Ensure all data stored in the EBS is securely encrypted",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "encrypted"
+                    ]
+                },
+                "code_block": [
+                    [
+                        91,
+                        "resource \"aws_ebs_volume\" \"data\" {\n"
+                    ],
+                    [
+                        92,
+                        "  availability_zone = \"eu-west-1a\"\n"
+                    ],
+                    [
+                        93,
+                        "  size              = 50\n"
+                    ],
+                    [
+                        94,
+                        "  encrypted         = false # TODO (remediate)\n"
+                    ],
+                    [
+                        95,
+                        "}\n"
+                    ]
+                ],
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/cssr/iac/baseline/main.tf",
+                "repo_file_path": "/iac/baseline/main.tf",
+                "file_line_range": [
+                    91,
+                    95
+                ],
+                "resource": "aws_ebs_volume.data",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.EBSEncryption",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-3-encrypt-ebs-volume",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/cssr/iac/baseline/main.tf"
+            }
+        ],
+        "skipped_checks": [],
+        "parsing_errors": []
+    },
+    "summary": {
+        "passed": 1,
+        "failed": 13,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 8,
+        "checkov_version": "3.2.533"
+    },
+    "url": "Add an api key '--bc-api-key <api-key>' to see more detailed insights via https://bridgecrew.cloud"
+}
