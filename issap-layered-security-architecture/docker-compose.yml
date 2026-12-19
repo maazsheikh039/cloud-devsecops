@@ -1,0 +1,52 @@
+name: nw
+networks:
+  edge:
+    ipam: { config: [ { subnet: 172.30.10.0/24 } ] }
+  app:
+    ipam: { config: [ { subnet: 172.30.20.0/24 } ] }
+  data:
+    internal: true
+    ipam: { config: [ { subnet: 172.30.30.0/24 } ] }
+services:
+  db:
+    image: postgres:16.3-alpine
+    container_name: nw-db
+    environment:
+      POSTGRES_PASSWORD: lab-only-change-me
+      POSTGRES_DB: records
+    networks: [data]
+  api:
+    build: ./api
+    image: nw-api:1.0
+    container_name: nw-api
+    environment:
+      JWKS_URL: http://keycloak:8080/realms/northwind/protocol/openid-connect/certs
+    networks: [app, data]
+    depends_on: [db, keycloak]
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0.5
+    container_name: nw-keycloak
+    command: start-dev
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: Admin-Lab-Only!
+      KC_HEALTH_ENABLED: "true"
+    ports: ["127.0.0.1:8080:8080"]
+    networks: [app]
+  waf:
+    image: owasp/modsecurity-crs:nginx-alpine
+    container_name: nw-waf
+    environment:
+      BACKEND: http://api:8000
+      PORT: "8080"
+      SSL_PORT: "8443"
+      MODSEC_RULE_ENGINE: "On"
+      BLOCKING_PARANOIA: "1"
+      PROXY_SSL_CERT: /etc/nginx/conf/server.crt
+      PROXY_SSL_CERT_KEY: /etc/nginx/conf/server.key
+    volumes:
+      - ./certs/app.crt:/etc/nginx/conf/server.crt:ro
+      - ./certs/waf.key:/etc/nginx/conf/server.key:ro
+    ports: [18443:8443]
+    networks: [edge, app]
+    depends_on: [api]

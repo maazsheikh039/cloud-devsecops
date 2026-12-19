@@ -1,0 +1,10 @@
+table inet nw_host {
+  chain input {
+    type filter hook input priority filter -5; policy accept;
+    ct state established,related accept
+    iifname "lo" accept
+    ip saddr 172.30.10.0/24 counter drop
+    tcp dport 9000 ip saddr 172.30.20.0/24 accept
+    tcp dport 9000 counter drop
+  }
+}

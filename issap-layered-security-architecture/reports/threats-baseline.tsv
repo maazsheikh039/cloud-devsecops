@@ -1,0 +1,211 @@
+INP03	High	WAF reverse proxy
+INP05	Very High	WAF reverse proxy
+AA01	Medium	WAF reverse proxy
+DS01	Medium	WAF reverse proxy
+DE02	Medium	WAF reverse proxy
+AC01	Medium	WAF reverse proxy
+DO01	Medium	WAF reverse proxy
+HA01	Very High	WAF reverse proxy
+DO02	Medium	WAF reverse proxy
+INP08	High	WAF reverse proxy
+INP09	High	WAF reverse proxy
+INP10	Medium	WAF reverse proxy
+INP11	High	WAF reverse proxy
+INP14	Medium	WAF reverse proxy
+CR03	High	WAF reverse proxy
+DS03	Very Low	WAF reverse proxy
+AC06	Very High	WAF reverse proxy
+HA03	Low	WAF reverse proxy
+SC02	Very High	WAF reverse proxy
+AC07	Medium	WAF reverse proxy
+SC03	High	WAF reverse proxy
+INP16	High	WAF reverse proxy
+AA02	Medium	WAF reverse proxy
+DS04	Medium	WAF reverse proxy
+SC04	High	WAF reverse proxy
+CR05	Low	WAF reverse proxy
+AC08	Medium	WAF reverse proxy
+SC05	High	WAF reverse proxy
+INP17	Medium	WAF reverse proxy
+AA03	High	WAF reverse proxy
+AC09	Medium	WAF reverse proxy
+INP18	Low	WAF reverse proxy
+AA04	High	WAF reverse proxy
+INP19	Medium	WAF reverse proxy
+AC11	Medium	WAF reverse proxy
+INP21	Medium	WAF reverse proxy
+INP22	High	WAF reverse proxy
+INP28	High	WAF reverse proxy
+INP29	Medium	WAF reverse proxy
+INP34	High	WAF reverse proxy
+INP36	Medium	WAF reverse proxy
+INP37	High	WAF reverse proxy
+AC16	High	WAF reverse proxy
+AC17	Very High	WAF reverse proxy
+INP03	High	Records API
+INP05	Very High	Records API
+AA01	Medium	Records API
+DS01	Medium	Records API
+DE02	Medium	Records API
+AC01	Medium	Records API
+DO01	Medium	Records API
+HA01	Very High	Records API
+DO02	Medium	Records API
+INP08	High	Records API
+INP09	High	Records API
+INP10	Medium	Records API
+INP11	High	Records API
+INP14	Medium	Records API
+CR03	High	Records API
+DS03	Very Low	Records API
+AC06	Very High	Records API
+HA03	Low	Records API
+SC02	Very High	Records API
+AC07	Medium	Records API
+SC03	High	Records API
+INP16	High	Records API
+AA02	Medium	Records API
+DS04	Medium	Records API
+SC04	High	Records API
+CR05	Low	Records API
+AC08	Medium	Records API
+SC05	High	Records API
+INP17	Medium	Records API
+AA03	High	Records API
+AC09	Medium	Records API
+INP18	Low	Records API
+AA04	High	Records API
+INP19	Medium	Records API
+AC11	Medium	Records API
+INP21	Medium	Records API
+INP22	High	Records API
+INP28	High	Records API
+INP29	Medium	Records API
+INP34	High	Records API
+INP36	Medium	Records API
+INP37	High	Records API
+AC16	High	Records API
+AC17	Very High	Records API
+INP03	High	Keycloak IdP
+INP05	Very High	Keycloak IdP
+AA01	Medium	Keycloak IdP
+DS01	Medium	Keycloak IdP
+DE02	Medium	Keycloak IdP
+AC01	Medium	Keycloak IdP
+DO01	Medium	Keycloak IdP
+HA01	Very High	Keycloak IdP
+DO02	Medium	Keycloak IdP
+INP08	High	Keycloak IdP
+INP09	High	Keycloak IdP
+INP10	Medium	Keycloak IdP
+INP11	High	Keycloak IdP
+INP14	Medium	Keycloak IdP
+CR03	High	Keycloak IdP
+DS03	Very Low	Keycloak IdP
+AC06	Very High	Keycloak IdP
+HA03	Low	Keycloak IdP
+SC02	Very High	Keycloak IdP
+AC07	Medium	Keycloak IdP
+SC03	High	Keycloak IdP
+INP16	High	Keycloak IdP
+AA02	Medium	Keycloak IdP
+DS04	Medium	Keycloak IdP
+SC04	High	Keycloak IdP
+CR05	Low	Keycloak IdP
+AC08	Medium	Keycloak IdP
+SC05	High	Keycloak IdP
+INP17	Medium	Keycloak IdP
+AA03	High	Keycloak IdP
+AC09	Medium	Keycloak IdP
+INP18	Low	Keycloak IdP
+AA04	High	Keycloak IdP
+INP19	Medium	Keycloak IdP
+AC11	Medium	Keycloak IdP
+INP21	Medium	Keycloak IdP
+INP22	High	Keycloak IdP
+INP28	High	Keycloak IdP
+INP29	Medium	Keycloak IdP
+INP34	High	Keycloak IdP
+INP36	Medium	Keycloak IdP
+INP37	High	Keycloak IdP
+AC16	High	Keycloak IdP
+AC17	Very High	Keycloak IdP
+INP03	High	step-ca issuing CA
+INP05	Very High	step-ca issuing CA
+AA01	Medium	step-ca issuing CA
+DS01	Medium	step-ca issuing CA
+DE02	Medium	step-ca issuing CA
+AC01	Medium	step-ca issuing CA
+DO01	Medium	step-ca issuing CA
+HA01	Very High	step-ca issuing CA
+DO02	Medium	step-ca issuing CA
+INP08	High	step-ca issuing CA
+INP09	High	step-ca issuing CA
+INP10	Medium	step-ca issuing CA
+INP11	High	step-ca issuing CA
+INP14	Medium	step-ca issuing CA
+CR03	High	step-ca issuing CA
+DS03	Very Low	step-ca issuing CA
+AC06	Very High	step-ca issuing CA
+HA03	Low	step-ca issuing CA
+SC02	Very High	step-ca issuing CA
+AC07	Medium	step-ca issuing CA
+SC03	High	step-ca issuing CA
+INP16	High	step-ca issuing CA
+AA02	Medium	step-ca issuing CA
+DS04	Medium	step-ca issuing CA
+SC04	High	step-ca issuing CA
+CR05	Low	step-ca issuing CA
+AC08	Medium	step-ca issuing CA
+SC05	High	step-ca issuing CA
+INP17	Medium	step-ca issuing CA
+AA03	High	step-ca issuing CA
+AC09	Medium	step-ca issuing CA
+INP18	Low	step-ca issuing CA
+AA04	High	step-ca issuing CA
+INP19	Medium	step-ca issuing CA
+AC11	Medium	step-ca issuing CA
+INP21	Medium	step-ca issuing CA
+INP22	High	step-ca issuing CA
+INP28	High	step-ca issuing CA
+INP29	Medium	step-ca issuing CA
+INP34	High	step-ca issuing CA
+INP36	Medium	step-ca issuing CA
+INP37	High	step-ca issuing CA
+AC16	High	step-ca issuing CA
+AC17	Very High	step-ca issuing CA
+AC01	Medium	Patient DB
+DO02	Medium	Patient DB
+CR05	Low	Patient DB
+DE04	High	Patient DB
+DE01	Medium	OIDC token request
+AC05	Medium	OIDC token request
+DE03	Medium	OIDC token request
+CR06	High	OIDC token request
+CR08	Medium	OIDC token request
+DE01	Medium	Records request
+AC05	Medium	Records request
+DE03	Medium	Records request
+CR06	High	Records request
+CR08	Medium	Records request
+DE01	Medium	Proxied request
+AC05	Medium	Proxied request
+DE03	Medium	Proxied request
+CR06	High	Proxied request
+CR08	Medium	Proxied request
+DE01	Medium	JWKS key fetch
+AC05	Medium	JWKS key fetch
+DE03	Medium	JWKS key fetch
+CR06	High	JWKS key fetch
+CR08	Medium	JWKS key fetch
+DE01	Medium	SQL query
+AC05	Medium	SQL query
+DE03	Medium	SQL query
+CR06	High	SQL query
+CR08	Medium	SQL query
+DE01	Medium	Certificate enrolment
+AC05	Medium	Certificate enrolment
+DE03	Medium	Certificate enrolment
+CR06	High	Certificate enrolment
+CR08	Medium	Certificate enrolment
+TOTAL	210
