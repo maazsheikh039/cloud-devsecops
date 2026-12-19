@@ -1,0 +1,22 @@
+driver:
+  kind: modern_ebpf
+tty: true
+falcosidekick:
+  enabled: false
+collectors:
+  kubernetes:
+    enabled: false
+customRules:
+  shop-rules.yaml: |-
+    - list: shop_network_tools
+      items: [wget, curl, nc]
+    - rule: Network tool launched in shop namespace
+      desc: Detect download or network utilities executed inside shop workloads
+      condition: >
+        spawned_process and container
+        and k8s.ns.name = "shop"
+        and proc.name in (shop_network_tools)
+      output: >
+        Network tool run in shop (user=%user.name cmd=%proc.cmdline pod=%k8s.pod.name ns=%k8s.ns.name image=%container.image.repository)
+      priority: WARNING
+      tags: [network, custom]

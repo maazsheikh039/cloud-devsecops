@@ -1,0 +1,22 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: restrict-image-registries
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: validate-registries
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["shop"]
+      validate:
+        message: "Images in namespace shop must come from localhost:5001."
+        pattern:
+          spec:
+            =(initContainers):
+              image: "localhost:5001/*"
+            containers:
+              image: "localhost:5001/*"
