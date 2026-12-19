@@ -1,0 +1,55 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: bookstore-logging
+  namespace: bookstore
+  labels:
+    app: bookstore-logging
+    access: bookstore
+spec:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    fsGroup: 10001
+  initContainers:
+    - name: wait-for-api
+      image: busybox:1.36
+      command:
+        - sh
+        - -c
+        - 'until wget -q -O- -T 2 http://bookstore-api:8000/ready >/dev/null; do echo "waiting for bookstore-api"; sleep 2; done; echo "init done at $(date -u)" > /work/init-marker'
+      volumeMounts:
+        - name: work
+          mountPath: /work
+  containers:
+    - name: api
+      image: bookstore-api:1.0
+      env:
+        - name: LOG_FILE
+          value: /var/log/app/access.log
+      ports:
+        - containerPort: 8000
+      readinessProbe:
+        httpGet:
+          path: /ready
+          port: 8000
+        periodSeconds: 5
+      volumeMounts:
+        - name: logs
+          mountPath: /var/log/app
+        - name: work
+          mountPath: /work
+          readOnly: true
+    - name: log-shipper
+      image: busybox:1.36
+      command: ["sh", "-c", "touch /var/log/app/access.log; tail -n +1 -F /var/log/app/access.log"]
+      volumeMounts:
+        - name: logs
+          mountPath: /var/log/app
+          readOnly: false
+  volumes:
+    - name: logs
+      emptyDir: {}
+    - name: work
+      emptyDir: {}
