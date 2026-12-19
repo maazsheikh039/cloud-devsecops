@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: catalog-config
+  namespace: bookshop
+data:
+  CATALOG_MESSAGE: "catalog-api: 3 books in stock"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: frontend-content
+  namespace: bookshop
+data:
+  banner.txt: |
+    Welcome to Bookshop free shipping this week

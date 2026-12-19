@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fe-init
+  namespace: default
+  labels:
+    app: fe-init
+spec:
+  volumes:
+    - name: extra
+      emptyDir: {}
+  initContainers:
+    - name: generate
+      image: busybox:1.36
+      command: ["sh", "-c", "echo 'generated-by: init-container' > /work/info.txt"]
+      volumeMounts:
+        - name: extra
+          mountPath: /work
+  containers:
+    - name: web
+      image: bookshop/frontend:1.0
+      ports:
+        - containerPort: 8080
+      volumeMounts:
+        - name: extra
+          mountPath: /usr/share/nginx/html/extra
+          readOnly: true

@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fe-pod
+  namespace: default
+  labels:
+    app: fe-pod
+    tier: web
+spec:
+  containers:
+    - name: fe-pod
+      image: bookshop/frontend:1.0
+      ports:
+        - containerPort: 8080

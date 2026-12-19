@@ -1,0 +1,69 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: bookshop
+  labels:
+    app: frontend
+    tier: web
+  annotations:
+    kubernetes.io/change-cause: "2.0 with config and secret volumes"
+spec:
+  replicas: 3
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app: frontend
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: frontend
+        tier: web
+    spec:
+      securityContext:
+        fsGroup: 101
+      containers:
+        - name: web
+          image: bookshop/frontend:2.0
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 64Mi
+          volumeMounts:
+            - name: content
+              mountPath: /usr/share/nginx/html/banner
+              readOnly: true
+            - name: api-credentials
+              mountPath: /etc/bookshop
+              readOnly: true
+      volumes:
+        - name: content
+          configMap:
+            name: frontend-content
+        - name: api-credentials
+          secret:
+            secretName: frontend-api-credentials
+            defaultMode: 0440
