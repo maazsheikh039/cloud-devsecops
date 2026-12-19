@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+target="${1:-api}"
+count="${2:-1}"
+for i in $(seq 1 "$count"); do
+  docker run --rm --network northwind-net alpine:3.20 wget -qO- -T 5 "http://${target}:8000/"
+  echo
+done

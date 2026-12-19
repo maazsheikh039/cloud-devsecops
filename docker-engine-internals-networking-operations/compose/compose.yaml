@@ -1,0 +1,43 @@
+volumes:
+  redis-data:
+networks:
+  frontend:
+  backend:
+    internal: true
+services:
+  redis:
+    image: redis:7.2-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [redis-data:/data]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+  api:
+    image: localhost:5000/northwind/api:1.0.0
+    environment:
+      REDIS_HOST: redis
+      APP_VERSION: "1.0.0"
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=16m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    deploy:
+      replicas: 2
+      resources:
+        limits: { cpus: "0.5", memory: 256M }
+    pids_limit: 100
+    depends_on:
+      redis: { condition: service_healthy }
+    networks: [frontend, backend]
+    restart: unless-stopped
+  proxy:
+    image: nginx:1.27-alpine
+    ports: ["127.0.0.1:9080:80"]
+    volumes: ["./conf.d:/etc/nginx/conf.d:ro"]
+    depends_on: [api]
+    networks: [frontend]
+    restart: unless-stopped
