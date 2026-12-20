@@ -1,0 +1,17 @@
+services:
+  app:
+    build: ./app
+    image: opsinventory:1.0
+    container_name: opsinv-app
+    ports:
+      - "5000:5000"
+  chrome:
+    image: selenium/standalone-chrome:4.21.0-20240517
+    container_name: selenium-chrome
+    shm_size: "2gb"
+    ports:
+      - "4444:4444"
+    environment:
+      SE_NODE_MAX_SESSIONS: 2
+      SE_NODE_OVERRIDE_MAX_SESSIONS: "true"
+      SE_NODE_SESSION_TIMEOUT: 120
