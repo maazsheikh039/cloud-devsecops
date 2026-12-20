@@ -1,0 +1,53 @@
+# -*- mode: ruby -*-
+require "yaml"
+
+HERE = File.dirname(File.expand_path(__FILE__))
+SETTINGS_FILE = File.join(HERE, ENV.fetch("ACME_SETTINGS", "settings.yaml"))
+SETTINGS = YAML.load_file(SETTINGS_FILE)
+
+unless SETTINGS["env_name"].to_s.match(/\A[a-z0-9-]+\z/)
+  raise "settings: env_name must be lowercase letters, digits or '-' (got #{SETTINGS['env_name'].inspect})"
+end
+
+unless SETTINGS["web_port"].is_a?(Integer) && (1024..65535).cover?(SETTINGS["web_port"])
+  raise "settings: web_port must be an Integer in 1024..65535 (got #{SETTINGS['web_port'].inspect})"
+end
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "acme/ubuntu-ssh"
+  config.vm.box_version = ">= 1.0, < 2.0"
+  config.vm.box_url = "file://#{ENV['HOME']}/vagrant-lab/boxes/catalog.json"
+
+  config.vm.provider "docker" do |d|
+    d.name = "acme-web-single"
+    d.create_args = ["--hostname", "web-single"]
+  end
+
+  config.vm.network "forwarded_port", guest: 80, host: SETTINGS["web_port"], host_ip: "127.0.0.1"
+  config.vm.synced_folder SETTINGS["site_dir"], "/var/www/acme"
+
+  config.vm.provision "base", type: "shell", inline: <<-SHELL
+    set -e
+    if ! command -v nginx >/dev/null 2>&1; then
+      apt-get update -qq
+      DEBIAN_FRONTEND=noninteractive apt-get install -y -qq nginx >/dev/null
+      echo "base: nginx installed"
+    else
+      echo "base: nginx already present, skipping"
+    fi
+  SHELL
+
+  config.vm.provision "site-config", type: "file",
+    source: "files/acme-site.conf", destination: "/tmp/acme-site.conf"
+
+  config.vm.provision "configure", type: "shell",
+    path: "scripts/configure-web.sh", args: [SETTINGS["env_name"]]
+
+  config.vm.provision "start", type: "shell", run: "always", inline: <<-SHELL
+    if pgrep -x nginx >/dev/null; then
+      nginx -s reload && echo "start: nginx reloaded"
+    else
+      nginx && echo "start: nginx started"
+    fi
+  SHELL
+end

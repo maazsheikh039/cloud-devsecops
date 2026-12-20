@@ -1,0 +1,1 @@
+{"docker":{"/var/www/acme":{"guestpath":"/var/www/acme","hostpath":"/home/ubuntu/vagrant-lab/web-single/site","disabled":false,"__vagrantfile":true},"/vagrant":{"guestpath":"/vagrant","hostpath":"/home/ubuntu/vagrant-lab/web-single","disabled":false,"__vagrantfile":true}}}

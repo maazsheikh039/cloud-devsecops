@@ -1,0 +1,4 @@
+# Acme web-single environment settings
+env_name: staging
+web_port: 8081
+site_dir: ./site

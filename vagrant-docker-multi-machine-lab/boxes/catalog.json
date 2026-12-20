@@ -1,0 +1,32 @@
+{
+  "name": "acme/ubuntu-ssh",
+  "description": "Acme Ubuntu 24.04 SSH-ready base (docker provider)",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "providers": [
+        {
+          "name": "docker",
+          "architecture": "amd64",
+          "default_architecture": true,
+          "url": "file:///home/ubuntu/vagrant-lab/boxes/acme-ubuntu-ssh-1.0.0.box",
+          "checksum_type": "sha256",
+          "checksum": "f33c9482e997939a570dccb8e1440b5fe13c0c9921c15acb956b6e3b56e7ceef"
+        }
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "providers": [
+        {
+          "name": "docker",
+          "architecture": "amd64",
+          "default_architecture": true,
+          "url": "file:///home/ubuntu/vagrant-lab/boxes/acme-ubuntu-ssh-1.1.0.box",
+          "checksum_type": "sha256",
+          "checksum": "c7c7b58fdb52a88ca9813100d5d3599dc346ceffc1925615a386487ed9fd7ad8"
+        }
+      ]
+    }
+  ]
+}

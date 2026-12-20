@@ -1,0 +1,56 @@
+# -*- mode: ruby -*-
+HERE = File.dirname(File.expand_path(__FILE__))
+
+NODES = {
+  "cache" => { ip: "172.28.10.12" },
+  "api"   => { ip: "172.28.10.11" },
+  "web"   => { ip: "172.28.10.10", ports: { 80 => 8090 } },
+}
+
+HOST_ENTRIES = NODES.map { |n, o| "--add-host=#{n}:#{o[:ip]}" }
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "acme/ubuntu-ssh"
+  config.vm.box_version = "1.0.0"
+  config.vm.box_url = "file://#{ENV['HOME']}/vagrant-lab/boxes/catalog.json"
+
+  config.vm.provision "common", type: "shell", path: "scripts/common.sh"
+
+  NODES.each do |name, opts|
+    config.vm.define name, primary: (name == "web") do |node|
+      node.vm.provider "docker" do |d|
+        d.name = "acme-#{name}"
+        d.create_args = ["--hostname", name] + HOST_ENTRIES
+      end
+
+      node.vm.network "private_network", ip: opts[:ip], netmask: 24
+
+      opts.fetch(:ports, {}).each do |guest, host|
+        node.vm.network "forwarded_port", guest: guest, host: host, host_ip: "127.0.0.1"
+      end
+
+      node.vm.provision "setup", type: "shell",
+        path: "scripts/#{name}-setup.sh", args: [opts[:ip]]
+
+      node.vm.provision "start", type: "shell", run: "always",
+        path: "scripts/#{name}-start.sh", args: [opts[:ip]]
+
+      if name == "web"
+        node.trigger.after :up do |t|
+          t.name = "smoke test"
+          t.info = "Running end-to-end smoke test from the host"
+          t.run = { path: File.join(HERE, "scripts", "smoke-test.sh") }
+        end
+      end
+
+      if name == "cache"
+        node.trigger.before [:halt, :destroy] do |t|
+          t.name = "cache snapshot"
+          t.warn = "Saving Redis data before the cache container stops"
+          t.run_remote = { inline: "redis-cli -h #{opts[:ip]} SAVE" }
+          t.on_error = :continue
+        end
+      end
+    end
+  end
+end
