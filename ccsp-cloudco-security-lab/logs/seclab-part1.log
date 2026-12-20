@@ -1,0 +1,984 @@
+nohup: ignoring input
+Hit:1 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble InRelease
+Get:2 https://download.docker.com/linux/ubuntu noble InRelease [48.5 kB]
+Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Get:5 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:7 https://download.docker.com/linux/ubuntu noble/stable amd64 Packages [77.6 kB]
+Hit:6 https://packages.buildkite.com/helm-linux/helm-debian/any any InRelease
+Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1554 kB]
+Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [331 kB]
+Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Components [189 kB]
+Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main Icons (48x48) [39.5 kB]
+Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main Icons (64x64) [55.7 kB]
+Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1761 kB]
+Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [365 kB]
+Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Components [389 kB]
+Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Components [940 B]
+Get:21 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/main amd64 Components [5744 B]
+Get:22 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+Get:23 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Components [12.6 kB]
+Get:24 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1316 kB]
+Get:25 http://security.ubuntu.com/ubuntu noble-security/main Translation-en [261 kB]
+Get:26 http://security.ubuntu.com/ubuntu noble-security/main amd64 Components [55.1 kB]
+Get:27 http://security.ubuntu.com/ubuntu noble-security/main Icons (48x48) [21.4 kB]
+Get:28 http://security.ubuntu.com/ubuntu noble-security/main Icons (64x64) [29.7 kB]
+Get:29 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1292 kB]
+Get:30 http://security.ubuntu.com/ubuntu noble-security/universe Translation-en [275 kB]
+Get:31 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Components [76.9 kB]
+Get:32 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+Get:33 http://security.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+Get:34 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+Get:35 http://security.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+Fetched 13.7 MB in 3s (4091 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+unzip is already the newest version (6.0-28ubuntu4.1).
+unzip set to manually installed.
+The following packages were automatically installed and are no longer required:
+  libfwupd2 libwoff1 linux-aws-6.14-headers-6.14.0-1015
+  linux-aws-6.14-headers-6.14.0-1017 linux-aws-6.14-tools-6.14.0-1015
+  linux-aws-6.14-tools-6.14.0-1017 linux-headers-6.14.0-1015-aws
+  linux-headers-6.14.0-1017-aws linux-image-6.14.0-1015-aws
+  linux-image-6.14.0-1017-aws linux-modules-6.14.0-1015-aws
+  linux-modules-6.14.0-1017-aws linux-tools-6.14.0-1015-aws
+  linux-tools-6.14.0-1017-aws
+Use 'sudo apt autoremove' to remove them.
+The following additional packages will be installed:
+  dirmngr git-man gnupg-l10n gnupg-utils gpg gpg-agent gpg-wks-client gpgconf
+  gpgsm gpgv keyboxd libcurl3t64-gnutls libcurl4t64 libjq1 libssl3t64
+Suggested packages:
+  tor git-daemon-run | git-daemon-sysvinit git-doc git-email git-gui gitk
+  gitweb git-cvs git-mediawiki git-svn parcimonie xloadimage gpg-wks-server
+  scdaemon
+The following packages will be upgraded:
+  ca-certificates curl dirmngr git git-man gnupg gnupg-l10n gnupg-utils gpg
+  gpg-agent gpg-wks-client gpgconf gpgsm gpgv jq keyboxd libcurl3t64-gnutls
+  libcurl4t64 libjq1 libssl3t64 openssl
+21 upgraded, 0 newly installed, 0 to remove and 335 not upgraded.
+Need to get 11.3 MB of archives.
+After this operation, 6144 B of additional disk space will be used.
+Get:1 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libssl3t64 amd64 3.0.13-0ubuntu3.18 [1945 kB]
+Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 gpg-wks-client amd64 2.4.4-2ubuntu17.7 [70.8 kB]
+Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dirmngr amd64 2.4.4-2ubuntu17.7 [323 kB]
+Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 gpgsm amd64 2.4.4-2ubuntu17.7 [232 kB]
+Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 gnupg-utils amd64 2.4.4-2ubuntu17.7 [109 kB]
+Get:6 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 gpg-agent amd64 2.4.4-2ubuntu17.7 [227 kB]
+Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 gpg amd64 2.4.4-2ubuntu17.7 [565 kB]
+Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 gpgconf amd64 2.4.4-2ubuntu17.7 [104 kB]
+Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 gnupg all 2.4.4-2ubuntu17.7 [359 kB]
+Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 keyboxd amd64 2.4.4-2ubuntu17.7 [78.2 kB]
+Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 gpgv amd64 2.4.4-2ubuntu17.7 [158 kB]
+Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 openssl amd64 3.0.13-0ubuntu3.18 [1002 kB]
+Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 ca-certificates all 20261130ubuntu0.24.04.1 [131 kB]
+Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 curl amd64 8.5.0-2ubuntu10.17 [226 kB]
+Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libcurl4t64 amd64 8.5.0-2ubuntu10.17 [345 kB]
+Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libcurl3t64-gnutls amd64 8.5.0-2ubuntu10.17 [337 kB]
+Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 git-man all 1:2.43.0-1ubuntu7.5 [1101 kB]
+Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 git amd64 1:2.43.0-1ubuntu7.5 [3687 kB]
+Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 gnupg-l10n all 2.4.4-2ubuntu17.7 [66.8 kB]
+Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 jq amd64 1.7.1-3ubuntu0.24.04.3 [65.8 kB]
+Get:21 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libjq1 amd64 1.7.1-3ubuntu0.24.04.3 [143 kB]
+Preconfiguring packages ...
+Fetched 11.3 MB in 0s (53.6 MB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 258939 files and directories currently installed.)
+Preparing to unpack .../libssl3t64_3.0.13-0ubuntu3.18_amd64.deb ...
+Unpacking libssl3t64:amd64 (3.0.13-0ubuntu3.18) over (3.0.13-0ubuntu3.16) ...
+Setting up libssl3t64:amd64 (3.0.13-0ubuntu3.18) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 258939 files and directories currently installed.)
+Preparing to unpack .../0-gpg-wks-client_2.4.4-2ubuntu17.7_amd64.deb ...
+Unpacking gpg-wks-client (2.4.4-2ubuntu17.7) over (2.4.4-2ubuntu17.6) ...
+Preparing to unpack .../1-dirmngr_2.4.4-2ubuntu17.7_amd64.deb ...
+Unpacking dirmngr (2.4.4-2ubuntu17.7) over (2.4.4-2ubuntu17.6) ...
+Preparing to unpack .../2-gpgsm_2.4.4-2ubuntu17.7_amd64.deb ...
+Unpacking gpgsm (2.4.4-2ubuntu17.7) over (2.4.4-2ubuntu17.6) ...
+Preparing to unpack .../3-gnupg-utils_2.4.4-2ubuntu17.7_amd64.deb ...
+Unpacking gnupg-utils (2.4.4-2ubuntu17.7) over (2.4.4-2ubuntu17.6) ...
+Preparing to unpack .../4-gpg-agent_2.4.4-2ubuntu17.7_amd64.deb ...
+Unpacking gpg-agent (2.4.4-2ubuntu17.7) over (2.4.4-2ubuntu17.6) ...
+Preparing to unpack .../5-gpg_2.4.4-2ubuntu17.7_amd64.deb ...
+Unpacking gpg (2.4.4-2ubuntu17.7) over (2.4.4-2ubuntu17.6) ...
+Preparing to unpack .../6-gpgconf_2.4.4-2ubuntu17.7_amd64.deb ...
+Unpacking gpgconf (2.4.4-2ubuntu17.7) over (2.4.4-2ubuntu17.6) ...
+Preparing to unpack .../7-gnupg_2.4.4-2ubuntu17.7_all.deb ...
+Unpacking gnupg (2.4.4-2ubuntu17.7) over (2.4.4-2ubuntu17.6) ...
+Preparing to unpack .../8-keyboxd_2.4.4-2ubuntu17.7_amd64.deb ...
+Unpacking keyboxd (2.4.4-2ubuntu17.7) over (2.4.4-2ubuntu17.6) ...
+Preparing to unpack .../9-gpgv_2.4.4-2ubuntu17.7_amd64.deb ...
+Unpacking gpgv (2.4.4-2ubuntu17.7) over (2.4.4-2ubuntu17.6) ...
+Setting up gpgv (2.4.4-2ubuntu17.7) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 258939 files and directories currently installed.)
+Preparing to unpack .../0-openssl_3.0.13-0ubuntu3.18_amd64.deb ...
+Unpacking openssl (3.0.13-0ubuntu3.18) over (3.0.13-0ubuntu3.16) ...
+Preparing to unpack .../1-ca-certificates_20261130ubuntu0.24.04.1_all.deb ...
+Unpacking ca-certificates (20261130ubuntu0.24.04.1) over (20260601~24.04.1) ...
+Preparing to unpack .../2-curl_8.5.0-2ubuntu10.17_amd64.deb ...
+Unpacking curl (8.5.0-2ubuntu10.17) over (8.5.0-2ubuntu10.15) ...
+Preparing to unpack .../3-libcurl4t64_8.5.0-2ubuntu10.17_amd64.deb ...
+Unpacking libcurl4t64:amd64 (8.5.0-2ubuntu10.17) over (8.5.0-2ubuntu10.15) ...
+Preparing to unpack .../4-libcurl3t64-gnutls_8.5.0-2ubuntu10.17_amd64.deb ...
+Unpacking libcurl3t64-gnutls:amd64 (8.5.0-2ubuntu10.17) over (8.5.0-2ubuntu10.15) ...
+Preparing to unpack .../5-git-man_1%3a2.43.0-1ubuntu7.5_all.deb ...
+Unpacking git-man (1:2.43.0-1ubuntu7.5) over (1:2.43.0-1ubuntu7.3) ...
+Preparing to unpack .../6-git_1%3a2.43.0-1ubuntu7.5_amd64.deb ...
+Unpacking git (1:2.43.0-1ubuntu7.5) over (1:2.43.0-1ubuntu7.3) ...
+Preparing to unpack .../7-gnupg-l10n_2.4.4-2ubuntu17.7_all.deb ...
+Unpacking gnupg-l10n (2.4.4-2ubuntu17.7) over (2.4.4-2ubuntu17.6) ...
+Preparing to unpack .../8-jq_1.7.1-3ubuntu0.24.04.3_amd64.deb ...
+Unpacking jq (1.7.1-3ubuntu0.24.04.3) over (1.7.1-3ubuntu0.24.04.2) ...
+Preparing to unpack .../9-libjq1_1.7.1-3ubuntu0.24.04.3_amd64.deb ...
+Unpacking libjq1:amd64 (1.7.1-3ubuntu0.24.04.3) over (1.7.1-3ubuntu0.24.04.2) ...
+Setting up libcurl4t64:amd64 (8.5.0-2ubuntu10.17) ...
+Setting up libjq1:amd64 (1.7.1-3ubuntu0.24.04.3) ...
+Setting up libcurl3t64-gnutls:amd64 (8.5.0-2ubuntu10.17) ...
+Setting up gnupg-l10n (2.4.4-2ubuntu17.7) ...
+Setting up jq (1.7.1-3ubuntu0.24.04.3) ...
+Setting up gpgconf (2.4.4-2ubuntu17.7) ...
+Setting up git-man (1:2.43.0-1ubuntu7.5) ...
+Setting up curl (8.5.0-2ubuntu10.17) ...
+Setting up openssl (3.0.13-0ubuntu3.18) ...
+Setting up gpg (2.4.4-2ubuntu17.7) ...
+Setting up gnupg-utils (2.4.4-2ubuntu17.7) ...
+Setting up gpg-agent (2.4.4-2ubuntu17.7) ...
+Setting up gpgsm (2.4.4-2ubuntu17.7) ...
+Setting up dirmngr (2.4.4-2ubuntu17.7) ...
+Setting up ca-certificates (20261130ubuntu0.24.04.1) ...
+Updating certificates in /etc/ssl/certs...
+rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+4 added, 13 removed; done.
+Running hooks in /etc/ca-certificates/update.d...
+done.
+Setting up keyboxd (2.4.4-2ubuntu17.7) ...
+Setting up git (1:2.43.0-1ubuntu7.5) ...
+Setting up gnupg (2.4.4-2ubuntu17.7) ...
+Setting up gpg-wks-client (2.4.4-2ubuntu17.7) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+Processing triggers for install-info (7.1-3build2) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.9) ...
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+ /etc/needrestart/restart.d/systemd-manager
+ systemctl restart dcvserver.service dcvsessionlauncher.service omni-browser-api.service omni-proxy.service packagekit.service ssh.service systemd-journald.service systemd-networkd.service systemd-oomd.service systemd-resolved.service systemd-udevd.service udisks2.service upower.service
+
+Service restarts being deferred:
+ systemctl restart NetworkManager.service
+ systemctl restart systemd-logind.service
+ systemctl restart wpa_supplicant.service
+
+No containers need to be restarted.
+
+User sessions running outdated binaries:
+ ubuntu @ session #3: sshd[4687]
+ ubuntu @ user manager service: dcvagentlaunche[3372], sh[5387], systemd[2839]
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Hit:1 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 https://download.docker.com/linux/ubuntu noble InRelease
+Hit:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports InRelease
+Hit:5 http://security.ubuntu.com/ubuntu noble-security InRelease
+Err:2 https://download.docker.com/linux/ubuntu noble InRelease
+  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 7EA0A9C3F273FCD8
+Hit:6 https://packages.buildkite.com/helm-linux/helm-debian/any any InRelease
+Reading package lists...
+W: An error occurred during the signature verification. The repository is not updated and the previous index files will be used. GPG error: https://download.docker.com/linux/ubuntu noble InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 7EA0A9C3F273FCD8
+W: Failed to fetch https://download.docker.com/linux/ubuntu/dists/noble/InRelease  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 7EA0A9C3F273FCD8
+W: Some index files failed to download. They have been ignored, or old ones used instead.
+W: Target Packages (stable/binary-amd64/Packages) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target Packages (stable/binary-all/Packages) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target Translations (stable/i18n/Translation-en) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11 (stable/dep11/Components-amd64.yml) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11 (stable/dep11/Components-all.yml) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11-icons-small (stable/dep11/icons-48x48.tar) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11-icons (stable/dep11/icons-64x64.tar) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11-icons-hidpi (stable/dep11/icons-64x64@2.tar) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target CNF (stable/cnf/Commands-amd64) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target CNF (stable/cnf/Commands-all) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages were automatically installed and are no longer required:
+  libfwupd2 libwoff1 linux-aws-6.14-headers-6.14.0-1015
+  linux-aws-6.14-headers-6.14.0-1017 linux-aws-6.14-tools-6.14.0-1015
+  linux-aws-6.14-tools-6.14.0-1017 linux-headers-6.14.0-1015-aws
+  linux-headers-6.14.0-1017-aws linux-image-6.14.0-1015-aws
+  linux-image-6.14.0-1017-aws linux-modules-6.14.0-1015-aws
+  linux-modules-6.14.0-1017-aws linux-tools-6.14.0-1015-aws
+  linux-tools-6.14.0-1017-aws
+Use 'sudo apt autoremove' to remove them.
+The following additional packages will be installed:
+  docker-ce-rootless-extras
+Suggested packages:
+  cgroupfs-mount | cgroup-lite docker-model-plugin
+The following packages will be upgraded:
+  containerd.io docker-ce docker-ce-cli docker-ce-rootless-extras
+  docker-compose-plugin
+5 upgraded, 0 newly installed, 0 to remove and 330 not upgraded.
+Need to get 76.3 MB of archives.
+After this operation, 8036 kB disk space will be freed.
+Get:1 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-ce-cli amd64 5:29.10.2-1~ubuntu.24.04~noble [8624 kB]
+Get:2 https://download.docker.com/linux/ubuntu noble/stable amd64 containerd.io amd64 2.4.3-1~ubuntu.24.04~noble [23.3 MB]
+Get:3 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-ce amd64 5:29.10.2-1~ubuntu.24.04~noble [25.0 MB]
+Get:4 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-ce-rootless-extras amd64 5:29.10.2-1~ubuntu.24.04~noble [10.8 MB]
+Get:5 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-compose-plugin amd64 5.8.1-1~ubuntu.24.04~noble [8497 kB]
+Fetched 76.3 MB in 1s (55.3 MB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 258930 files and directories currently installed.)
+Preparing to unpack .../docker-ce-cli_5%3a29.10.2-1~ubuntu.24.04~noble_amd64.deb ...
+Unpacking docker-ce-cli (5:29.10.2-1~ubuntu.24.04~noble) over (5:29.9.0-1~ubuntu.24.04~noble) ...
+Preparing to unpack .../containerd.io_2.4.3-1~ubuntu.24.04~noble_amd64.deb ...
+Unpacking containerd.io (2.4.3-1~ubuntu.24.04~noble) over (2.4.1-2~ubuntu.24.04~noble) ...
+Preparing to unpack .../docker-ce_5%3a29.10.2-1~ubuntu.24.04~noble_amd64.deb ...
+Unpacking docker-ce (5:29.10.2-1~ubuntu.24.04~noble) over (5:29.9.0-1~ubuntu.24.04~noble) ...
+Preparing to unpack .../docker-ce-rootless-extras_5%3a29.10.2-1~ubuntu.24.04~noble_amd64.deb ...
+Unpacking docker-ce-rootless-extras (5:29.10.2-1~ubuntu.24.04~noble) over (5:29.9.0-1~ubuntu.24.04~noble) ...
+Preparing to unpack .../docker-compose-plugin_5.8.1-1~ubuntu.24.04~noble_amd64.deb ...
+Unpacking docker-compose-plugin (5.8.1-1~ubuntu.24.04~noble) over (5.6.0-1~ubuntu.24.04~noble) ...
+Setting up containerd.io (2.4.3-1~ubuntu.24.04~noble) ...
+Setting up docker-compose-plugin (5.8.1-1~ubuntu.24.04~noble) ...
+Setting up docker-ce-cli (5:29.10.2-1~ubuntu.24.04~noble) ...
+Setting up docker-ce-rootless-extras (5:29.10.2-1~ubuntu.24.04~noble) ...
+Setting up docker-ce (5:29.10.2-1~ubuntu.24.04~noble) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart NetworkManager.service
+ systemctl restart systemd-logind.service
+ systemctl restart wpa_supplicant.service
+
+No containers need to be restarted.
+
+User sessions running outdated binaries:
+ ubuntu @ session #3: sshd[4687]
+ ubuntu @ user manager service: sh[5387], systemd[2839]
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Synchronizing state of docker.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable docker
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 507B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.24-bookworm
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#3 DONE 0.4s
+
+#2 [internal] load metadata for docker.io/library/golang:1.24-bookworm
+#2 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [stage-1 1/4] FROM docker.io/library/debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
+#5 resolve docker.io/library/debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c 0.0s done
+#5 DONE 0.1s
+
+#6 [build 1/3] FROM docker.io/library/golang:1.24-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac
+#6 resolve docker.io/library/golang:1.24-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac 0.0s done
+#6 DONE 0.1s
+
+#5 [stage-1 1/4] FROM docker.io/library/debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
+#5 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 8.39MB / 28.25MB 0.2s
+#5 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 20.97MB / 28.25MB 0.3s
+#5 sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 28.25MB / 28.25MB 0.4s done
+#5 extracting sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200
+#5 extracting sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200 3.3s done
+#5 DONE 3.8s
+
+#6 [build 1/3] FROM docker.io/library/golang:1.24-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac
+#6 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 32B / 32B 0.1s done
+#6 sha256:ee9e6246b78f3a784fefa655e89ccdf2271e396000b7624d6a785cb2c2580001 125B / 125B 0.1s done
+#6 sha256:f7bdfd728ac2ad72d43b82689890dc698260d3a1049845f48fb3fb942df6c581 79.13MB / 79.13MB 3.0s done
+#6 sha256:89edcaae7ec479668d9bf0891145726173a305c809a8c4165723ceaf15b5a05f 24.04MB / 24.04MB 0.9s done
+#6 sha256:d1ae0a59862a60fde488eccaa7f764b5f5cb60746b7adf2335f9cc05ce1ed745 92.43MB / 92.43MB 3.3s
+#6 sha256:bbceb003542957cee7df7b79249eaf0a71d21c5203d086969b565fb6dec85d86 64.40MB / 64.40MB 2.5s done
+#6 sha256:6bc9f599b3efabc64230fd3b969d7654fcd6c6c98ad7cf7470093fe85274a7fc 48.48MB / 48.48MB 2.1s done
+#6 extracting sha256:6bc9f599b3efabc64230fd3b969d7654fcd6c6c98ad7cf7470093fe85274a7fc
+#6 sha256:d1ae0a59862a60fde488eccaa7f764b5f5cb60746b7adf2335f9cc05ce1ed745 92.43MB / 92.43MB 3.4s done
+#6 extracting sha256:6bc9f599b3efabc64230fd3b969d7654fcd6c6c98ad7cf7470093fe85274a7fc 2.9s done
+#6 DONE 6.7s
+
+#7 [stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
+#7 1.030 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#7 1.077 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#7 1.078 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#7 1.308 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#7 1.775 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#7 2.681 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [395 kB]
+#7 ...
+
+#6 [build 1/3] FROM docker.io/library/golang:1.24-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac
+#6 extracting sha256:89edcaae7ec479668d9bf0891145726173a305c809a8c4165723ceaf15b5a05f 0.9s done
+#6 DONE 7.7s
+
+#6 [build 1/3] FROM docker.io/library/golang:1.24-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac
+#6 extracting sha256:bbceb003542957cee7df7b79249eaf0a71d21c5203d086969b565fb6dec85d86
+#6 extracting sha256:bbceb003542957cee7df7b79249eaf0a71d21c5203d086969b565fb6dec85d86 3.4s done
+#6 DONE 11.1s
+
+#7 [stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
+#7 5.886 Fetched 9434 kB in 5s (1964 kB/s)
+#7 5.886 Reading package lists...
+#7 7.840 Reading package lists...
+#7 9.261 Building dependency tree...
+#7 9.543 Reading state information...
+#7 10.22 The following additional packages will be installed:
+#7 10.22   libbrotli1 libcurl4 libgssapi-krb5-2 libk5crypto3 libkeyutils1 libkrb5-3
+#7 10.22   libkrb5support0 libldap-2.5-0 libnghttp2-14 libpsl5 librtmp1 libsasl2-2
+#7 10.22   libsasl2-modules-db libssh2-1 libssl3 openssl
+#7 10.22 Suggested packages:
+#7 10.22   krb5-doc krb5-user
+#7 10.22 Recommended packages:
+#7 10.22   krb5-locales libldap-common publicsuffix libsasl2-modules
+#7 10.93 The following NEW packages will be installed:
+#7 10.93   ca-certificates curl libbrotli1 libcurl4 libgssapi-krb5-2 libk5crypto3
+#7 10.93   libkeyutils1 libkrb5-3 libkrb5support0 libldap-2.5-0 libnghttp2-14 libpsl5
+#7 10.93   librtmp1 libsasl2-2 libsasl2-modules-db libssh2-1 libssl3 openssl
+#7 ...
+
+#6 [build 1/3] FROM docker.io/library/golang:1.24-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac
+#6 extracting sha256:d1ae0a59862a60fde488eccaa7f764b5f5cb60746b7adf2335f9cc05ce1ed745 3.9s done
+#6 DONE 14.9s
+
+#7 [stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
+#7 10.97 0 upgraded, 18 newly installed, 0 to remove and 0 not upgraded.
+#7 10.97 Need to get 5846 kB of archives.
+#7 10.97 After this operation, 14.8 MB of additional disk space will be used.
+#7 10.97 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 libssl3 amd64 3.0.22-1~deb12u2 [2040 kB]
+#7 11.02 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 openssl amd64 3.0.22-1~deb12u2 [1442 kB]
+#7 11.07 Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 ca-certificates all 20250419~deb12u2 [161 kB]
+#7 11.08 Get:4 http://deb.debian.org/debian-security bookworm-security/main amd64 libbrotli1 amd64 1.0.9-2+deb12u1 [275 kB]
+#7 11.09 Get:5 http://deb.debian.org/debian bookworm/main amd64 libkrb5support0 amd64 1.20.1-2+deb12u5 [33.2 kB]
+#7 11.10 Get:6 http://deb.debian.org/debian bookworm/main amd64 libk5crypto3 amd64 1.20.1-2+deb12u5 [79.7 kB]
+#7 11.10 Get:7 http://deb.debian.org/debian bookworm/main amd64 libkeyutils1 amd64 1.6.3-2 [8808 B]
+#7 11.10 Get:8 http://deb.debian.org/debian bookworm/main amd64 libkrb5-3 amd64 1.20.1-2+deb12u5 [332 kB]
+#7 11.12 Get:9 http://deb.debian.org/debian bookworm/main amd64 libgssapi-krb5-2 amd64 1.20.1-2+deb12u5 [135 kB]
+#7 11.12 Get:10 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg-10+deb12u1 [20.5 kB]
+#7 11.14 Get:11 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-2 amd64 2.1.28+dfsg-10+deb12u1 [59.9 kB]
+#7 11.14 Get:12 http://deb.debian.org/debian bookworm/main amd64 libldap-2.5-0 amd64 2.5.13+dfsg-5 [183 kB]
+#7 11.14 Get:13 http://deb.debian.org/debian bookworm/main amd64 libnghttp2-14 amd64 1.52.0-1+deb12u3 [72.4 kB]
+#7 11.14 Get:14 http://deb.debian.org/debian bookworm/main amd64 libpsl5 amd64 0.21.2-1 [58.7 kB]
+#7 11.14 Get:15 http://deb.debian.org/debian bookworm/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b2 [60.8 kB]
+#7 11.14 Get:16 http://deb.debian.org/debian-security bookworm-security/main amd64 libssh2-1 amd64 1.10.0-3+deb12u1 [176 kB]
+#7 11.14 Get:17 http://deb.debian.org/debian bookworm/main amd64 libcurl4 amd64 7.88.1-10+deb12u15 [392 kB]
+#7 11.14 Get:18 http://deb.debian.org/debian bookworm/main amd64 curl amd64 7.88.1-10+deb12u15 [316 kB]
+#7 12.47 debconf: delaying package configuration, since apt-utils is not installed
+#7 12.56 Fetched 5846 kB in 0s (26.7 MB/s)
+#7 12.69 Selecting previously unselected package libssl3:amd64.
+#7 12.70 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#7 12.75 Preparing to unpack .../00-libssl3_3.0.22-1~deb12u2_amd64.deb ...
+#7 12.77 Unpacking libssl3:amd64 (3.0.22-1~deb12u2) ...
+#7 13.27 Selecting previously unselected package openssl.
+#7 13.27 Preparing to unpack .../01-openssl_3.0.22-1~deb12u2_amd64.deb ...
+#7 13.28 Unpacking openssl (3.0.22-1~deb12u2) ...
+#7 13.52 Selecting previously unselected package ca-certificates.
+#7 13.53 Preparing to unpack .../02-ca-certificates_20250419~deb12u2_all.deb ...
+#7 13.54 Unpacking ca-certificates (20250419~deb12u2) ...
+#7 13.66 Selecting previously unselected package libbrotli1:amd64.
+#7 13.66 Preparing to unpack .../03-libbrotli1_1.0.9-2+deb12u1_amd64.deb ...
+#7 13.67 Unpacking libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#7 13.77 Selecting previously unselected package libkrb5support0:amd64.
+#7 13.78 Preparing to unpack .../04-libkrb5support0_1.20.1-2+deb12u5_amd64.deb ...
+#7 13.78 Unpacking libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
+#7 13.89 Selecting previously unselected package libk5crypto3:amd64.
+#7 13.90 Preparing to unpack .../05-libk5crypto3_1.20.1-2+deb12u5_amd64.deb ...
+#7 13.90 Unpacking libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
+#7 13.99 Selecting previously unselected package libkeyutils1:amd64.
+#7 13.99 Preparing to unpack .../06-libkeyutils1_1.6.3-2_amd64.deb ...
+#7 14.00 Unpacking libkeyutils1:amd64 (1.6.3-2) ...
+#7 14.07 Selecting previously unselected package libkrb5-3:amd64.
+#7 14.07 Preparing to unpack .../07-libkrb5-3_1.20.1-2+deb12u5_amd64.deb ...
+#7 14.08 Unpacking libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
+#7 14.23 Selecting previously unselected package libgssapi-krb5-2:amd64.
+#7 14.23 Preparing to unpack .../08-libgssapi-krb5-2_1.20.1-2+deb12u5_amd64.deb ...
+#7 14.24 Unpacking libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
+#7 14.33 Selecting previously unselected package libsasl2-modules-db:amd64.
+#7 14.33 Preparing to unpack .../09-libsasl2-modules-db_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#7 14.33 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#7 14.41 Selecting previously unselected package libsasl2-2:amd64.
+#7 14.42 Preparing to unpack .../10-libsasl2-2_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#7 14.43 Unpacking libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#7 14.50 Selecting previously unselected package libldap-2.5-0:amd64.
+#7 14.51 Preparing to unpack .../11-libldap-2.5-0_2.5.13+dfsg-5_amd64.deb ...
+#7 14.51 Unpacking libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#7 14.61 Selecting previously unselected package libnghttp2-14:amd64.
+#7 14.61 Preparing to unpack .../12-libnghttp2-14_1.52.0-1+deb12u3_amd64.deb ...
+#7 14.61 Unpacking libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+#7 14.73 Selecting previously unselected package libpsl5:amd64.
+#7 14.74 Preparing to unpack .../13-libpsl5_0.21.2-1_amd64.deb ...
+#7 14.74 Unpacking libpsl5:amd64 (0.21.2-1) ...
+#7 14.82 Selecting previously unselected package librtmp1:amd64.
+#7 14.82 Preparing to unpack .../14-librtmp1_2.4+20151223.gitfa8646d.1-2+b2_amd64.deb ...
+#7 14.83 Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#7 14.94 Selecting previously unselected package libssh2-1:amd64.
+#7 14.95 Preparing to unpack .../15-libssh2-1_1.10.0-3+deb12u1_amd64.deb ...
+#7 14.96 Unpacking libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#7 15.05 Selecting previously unselected package libcurl4:amd64.
+#7 15.06 Preparing to unpack .../16-libcurl4_7.88.1-10+deb12u15_amd64.deb ...
+#7 15.06 Unpacking libcurl4:amd64 (7.88.1-10+deb12u15) ...
+#7 15.19 Selecting previously unselected package curl.
+#7 15.20 Preparing to unpack .../17-curl_7.88.1-10+deb12u15_amd64.deb ...
+#7 15.21 Unpacking curl (7.88.1-10+deb12u15) ...
+#7 15.31 Setting up libkeyutils1:amd64 (1.6.3-2) ...
+#7 15.33 Setting up libpsl5:amd64 (0.21.2-1) ...
+#7 15.35 Setting up libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#7 15.37 Setting up libssl3:amd64 (3.0.22-1~deb12u2) ...
+#7 15.40 Setting up libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+#7 15.42 Setting up libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
+#7 15.44 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#7 15.46 Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#7 15.61 Setting up libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
+#7 15.63 Setting up libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#7 15.65 Setting up libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#7 15.70 Setting up libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
+#7 15.73 Setting up openssl (3.0.22-1~deb12u2) ...
+#7 15.80 Setting up libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#7 15.83 Setting up ca-certificates (20250419~deb12u2) ...
+#7 17.10 debconf: unable to initialize frontend: Dialog
+#7 17.10 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#7 17.10 debconf: falling back to frontend: Readline
+#7 17.10 debconf: unable to initialize frontend: Readline
+#7 17.10 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#7 17.10 debconf: falling back to frontend: Teletype
+#7 18.41 Updating certificates in /etc/ssl/certs...
+#7 ...
+
+#6 [build 1/3] FROM docker.io/library/golang:1.24-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac
+#6 extracting sha256:f7bdfd728ac2ad72d43b82689890dc698260d3a1049845f48fb3fb942df6c581 8.0s done
+#6 DONE 22.9s
+
+#6 [build 1/3] FROM docker.io/library/golang:1.24-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac
+#6 extracting sha256:ee9e6246b78f3a784fefa655e89ccdf2271e396000b7624d6a785cb2c2580001 0.0s done
+#6 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 0.0s done
+#6 DONE 23.0s
+
+#8 [build 2/3] RUN go install github.com/minio/minio@RELEASE.2025-04-22T22-12-26Z
+#8 0.953 go: downloading github.com/minio/minio v0.0.0-20250422221226-0d7408fc9969
+#8 ...
+
+#7 [stage-1 2/4] RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
+#7 19.41 148 added, 0 removed; done.
+#7 19.44 Setting up libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
+#7 19.46 Setting up libcurl4:amd64 (7.88.1-10+deb12u15) ...
+#7 19.46 Setting up curl (7.88.1-10+deb12u15) ...
+#7 19.47 Processing triggers for libc-bin (2.36-9+deb12u15) ...
+#7 20.04 Processing triggers for ca-certificates (20250419~deb12u2) ...
+#7 20.05 Updating certificates in /etc/ssl/certs...
+#7 20.84 0 added, 0 removed; done.
+#7 20.84 Running hooks in /etc/ca-certificates/update.d...
+#7 20.87 done.
+#7 DONE 21.5s
+
+#8 [build 2/3] RUN go install github.com/minio/minio@RELEASE.2025-04-22T22-12-26Z
+#8 2.961 go: downloading cloud.google.com/go/storage v1.46.0
+#8 2.995 go: downloading github.com/Azure/azure-sdk-for-go/sdk/azcore v1.17.0
+#8 3.063 go: downloading github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.8.2
+#8 3.109 go: downloading github.com/Azure/azure-sdk-for-go/sdk/storage/azblob v1.6.0
+#8 3.369 go: downloading github.com/cespare/xxhash/v2 v2.3.0
+#8 3.393 go: downloading github.com/cheggaaa/pb v1.0.29
+#8 3.422 go: downloading github.com/coreos/go-oidc/v3 v3.12.0
+#8 3.459 go: downloading cloud.google.com/go v0.118.0
+#8 3.544 go: downloading github.com/coreos/go-systemd/v22 v22.5.0
+#8 3.589 go: downloading github.com/cosnicolaou/pbzip2 v1.0.5
+#8 3.673 go: downloading github.com/dchest/siphash v1.2.3
+#8 3.700 go: downloading github.com/dustin/go-humanize v1.0.1
+#8 3.722 go: downloading github.com/fatih/color v1.18.0
+#8 3.746 go: downloading github.com/felixge/fgprof v0.9.5
+#8 3.764 go: downloading github.com/go-openapi/loads v0.22.0
+#8 3.795 go: downloading github.com/golang-jwt/jwt/v4 v4.5.2
+#8 3.836 go: downloading github.com/google/uuid v1.6.0
+#8 3.837 go: downloading github.com/inconshreveable/mousetrap v1.1.0
+#8 3.861 go: downloading github.com/json-iterator/go v1.1.12
+#8 3.865 go: downloading github.com/klauspost/compress v1.18.0
+#8 4.771 go: downloading github.com/klauspost/filepathx v1.1.1
+#8 4.771 go: downloading github.com/klauspost/pgzip v1.2.6
+#8 4.791 go: downloading github.com/klauspost/readahead v1.4.0
+#8 4.796 go: downloading github.com/klauspost/reedsolomon v1.12.4
+#8 4.812 go: downloading github.com/lithammer/shortuuid/v4 v4.2.0
+#8 4.833 go: downloading github.com/miekg/dns v1.1.63
+#8 4.901 go: downloading github.com/minio/cli v1.24.2
+#8 4.917 go: downloading github.com/minio/console v1.7.6
+#8 6.124 go: downloading github.com/minio/dperf v0.6.3
+#8 6.124 go: downloading github.com/minio/dnscache v0.1.1
+#8 6.143 go: downloading github.com/minio/highwayhash v1.0.3
+#8 6.149 go: downloading github.com/minio/kms-go/kes v0.3.1
+#8 6.166 go: downloading github.com/minio/madmin-go/v3 v3.0.109
+#8 6.241 go: downloading github.com/minio/minio-go/v7 v7.0.90
+#8 6.321 go: downloading github.com/minio/mux v1.9.2
+#8 6.321 go: downloading github.com/minio/pkg/v3 v3.1.0
+#8 6.429 go: downloading github.com/minio/selfupdate v0.6.0
+#8 6.429 go: downloading github.com/minio/sio v0.4.1
+#8 6.472 go: downloading github.com/minio/xxml v0.0.3
+#8 6.482 go: downloading github.com/minio/zipindex v0.4.0
+#8 6.505 go: downloading github.com/mitchellh/go-homedir v1.1.0
+#8 6.531 go: downloading github.com/philhofer/fwd v1.1.3-0.20240916144458-20a13a1f6b7c
+#8 6.577 go: downloading github.com/pierrec/lz4/v4 v4.1.22
+#8 6.734 go: downloading github.com/pkg/errors v0.9.1
+#8 6.757 go: downloading github.com/pkg/sftp v1.13.8
+#8 6.852 go: downloading github.com/pkg/xattr v0.4.10
+#8 6.872 go: downloading github.com/prometheus/client_golang v1.21.1
+#8 6.965 go: downloading github.com/prometheus/client_model v0.6.2
+#8 6.987 go: downloading github.com/prometheus/common v0.63.0
+#8 7.057 go: downloading github.com/prometheus/procfs v0.16.0
+#8 7.169 go: downloading github.com/puzpuzpuz/xsync/v3 v3.5.1
+#8 7.197 go: downloading github.com/rcrowley/go-metrics v0.0.0-20201227073835-cf1acfcdf475
+#8 7.232 go: downloading github.com/rs/cors v1.11.1
+#8 7.252 go: downloading github.com/secure-io/sio-go v0.3.1
+#8 7.277 go: downloading github.com/shirou/gopsutil/v3 v3.24.5
+#8 7.394 go: downloading github.com/tinylib/msgp v1.2.5
+#8 7.455 go: downloading github.com/valyala/bytebufferpool v1.0.0
+#8 7.471 go: downloading github.com/zeebo/xxh3 v1.0.2
+#8 7.517 go: downloading go.etcd.io/etcd/api/v3 v3.5.19
+#8 7.557 go: downloading go.etcd.io/etcd/client/v3 v3.5.19
+#8 7.601 go: downloading go.uber.org/atomic v1.11.0
+#8 7.636 go: downloading goftp.io/server/v2 v2.0.1
+#8 7.661 go: downloading golang.org/x/crypto v0.37.0
+#8 7.935 go: downloading golang.org/x/oauth2 v0.28.0
+#8 7.988 go: downloading golang.org/x/sync v0.13.0
+#8 8.012 go: downloading golang.org/x/sys v0.32.0
+#8 8.362 go: downloading golang.org/x/term v0.31.0
+#8 8.383 go: downloading google.golang.org/api v0.224.0
+#8 13.05 go: downloading gopkg.in/yaml.v2 v2.4.0
+#8 13.05 go: downloading gopkg.in/yaml.v3 v3.0.1
+#8 13.93 go: downloading github.com/Azure/azure-sdk-for-go/sdk/internal v1.10.0
+#8 13.98 go: downloading github.com/AzureAD/microsoft-authentication-library-for-go v1.4.1
+#8 14.12 go: downloading github.com/mattn/go-runewidth v0.0.16
+#8 14.12 go: downloading cloud.google.com/go/compute/metadata v0.6.0
+#8 14.14 go: downloading cloud.google.com/go/iam v1.3.1
+#8 14.23 go: downloading github.com/googleapis/gax-go/v2 v2.14.1
+#8 14.23 go: downloading github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric v0.51.0
+#8 14.26 go: downloading go.opentelemetry.io/contrib/detectors/gcp v1.35.0
+#8 14.26 go: downloading go.opentelemetry.io/otel v1.35.0
+#8 14.29 go: downloading go.opentelemetry.io/otel/sdk/metric v1.35.0
+#8 14.33 go: downloading go.opentelemetry.io/otel/sdk v1.35.0
+#8 14.48 go: downloading google.golang.org/genproto v0.0.0-20250106144421-5f5ef82da422
+#8 15.29 go: downloading google.golang.org/grpc v1.71.0
+#8 15.70 go: downloading google.golang.org/protobuf v1.36.6
+#8 16.02 go: downloading github.com/mattn/go-colorable v0.1.14
+#8 16.02 go: downloading github.com/mattn/go-isatty v0.0.20
+#8 16.04 go: downloading github.com/go-jose/go-jose/v4 v4.0.5
+#8 16.04 go: downloading github.com/google/pprof v0.0.0-20250302191652-9094ed2288e7
+#8 16.19 go: downloading github.com/go-openapi/analysis v0.23.0
+#8 16.26 go: downloading github.com/go-openapi/spec v0.21.0
+#8 16.37 go: downloading github.com/go-openapi/swag v0.23.1
+#8 16.41 go: downloading github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd
+#8 16.43 go: downloading github.com/modern-go/reflect2 v1.0.2
+#8 16.44 go: downloading golang.org/x/net v0.39.0
+#8 16.68 go: downloading github.com/klauspost/cpuid/v2 v2.2.10
+#8 16.69 go: downloading github.com/go-openapi/errors v0.22.0
+#8 16.71 go: downloading github.com/go-openapi/runtime v0.28.0
+#8 16.76 go: downloading github.com/go-openapi/strfmt v0.23.0
+#8 16.76 go: downloading github.com/jessevdk/go-flags v1.6.1
+#8 16.79 go: downloading github.com/minio/mc v0.0.0-20250312172924-c1d5d4cbb4ca
+#8 17.01 go: downloading github.com/minio/websocket v1.6.0
+#8 17.01 go: downloading github.com/unrolled/secure v1.17.0
+#8 17.03 go: downloading github.com/ncw/directio v1.0.5
+#8 17.04 go: downloading aead.dev/mem v0.2.0
+#8 17.05 go: downloading github.com/prometheus/prom2json v1.4.2
+#8 17.06 go: downloading github.com/safchain/ethtool v0.5.10
+#8 17.09 go: downloading github.com/go-ini/ini v1.67.0
+#8 17.09 go: downloading github.com/goccy/go-json v0.10.5
+#8 17.14 go: downloading github.com/minio/crc64nvme v1.0.1
+#8 17.17 go: downloading github.com/minio/md5-simd v1.1.2
+#8 17.20 go: downloading github.com/rs/xid v1.6.0
+#8 17.20 go: downloading golang.org/x/time v0.11.0
+#8 17.22 go: downloading github.com/beevik/ntp v1.4.3
+#8 17.22 go: downloading go.uber.org/zap v1.27.0
+#8 17.24 go: downloading github.com/go-ldap/ldap/v3 v3.4.10
+#8 17.28 go: downloading github.com/IBM/sarama v1.45.1
+#8 17.37 go: downloading github.com/eclipse/paho.mqtt.golang v1.5.0
+#8 17.40 go: downloading github.com/elastic/go-elasticsearch/v7 v7.17.10
+#8 17.43 go: downloading github.com/go-sql-driver/mysql v1.9.0
+#8 17.53 go: downloading github.com/gomodule/redigo v1.9.2
+#8 17.60 go: downloading github.com/lib/pq v1.10.9
+#8 17.63 go: downloading github.com/nats-io/nats.go v1.39.1
+#8 17.64 go: downloading github.com/nats-io/stan.go v0.10.4
+#8 17.66 go: downloading github.com/nsqio/go-nsq v1.1.0
+#8 17.69 go: downloading github.com/rabbitmq/amqp091-go v1.10.0
+#8 17.73 go: downloading github.com/xdg/scram v1.0.5
+#8 17.75 go: downloading github.com/gobwas/ws v1.4.0
+#8 17.80 go: downloading github.com/buger/jsonparser v1.1.1
+#8 17.81 go: downloading github.com/minio/kms-go/kms v0.4.0
+#8 17.82 go: downloading github.com/minio/simdjson-go v0.4.5
+#8 17.92 go: downloading github.com/rjeczalik/notify v0.9.3
+#8 17.95 go: downloading github.com/lestrrat-go/jwx/v2 v2.1.4
+#8 18.03 go: downloading github.com/fatih/structs v1.1.0
+#8 18.03 go: downloading aead.dev/minisign v0.3.0
+#8 18.05 go: downloading github.com/kr/fs v0.1.0
+#8 18.05 go: downloading github.com/beorn7/perks v1.0.1
+#8 18.07 go: downloading github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
+#8 18.07 go: downloading github.com/tklauser/go-sysconf v0.3.15
+#8 18.08 go: downloading github.com/gogo/protobuf v1.3.2
+#8 18.12 go: downloading github.com/golang/protobuf v1.5.4
+#8 18.17 go: downloading go.etcd.io/etcd/client/pkg/v3 v3.5.19
+#8 18.22 go: downloading cloud.google.com/go/auth v0.15.0
+#8 18.71 go: downloading github.com/kylelemons/godebug v1.1.0
+#8 18.74 go: downloading github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c
+#8 18.74 go: downloading github.com/rivo/uniseg v0.4.7
+#8 18.77 go: downloading google.golang.org/genproto/googleapis/api v0.0.0-20250311190419-81fb87f6b8bf
+#8 18.83 go: downloading go.opentelemetry.io/otel/trace v1.35.0
+#8 18.86 go: downloading cloud.google.com/go/monitoring v1.23.0
+#8 19.03 go: downloading github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping v0.51.0
+#8 19.03 go: downloading github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp v1.27.0
+#8 19.05 go: downloading go.opentelemetry.io/otel/metric v1.35.0
+#8 19.06 go: downloading cloud.google.com/go/auth/oauth2adapt v0.2.7
+#8 19.06 go: downloading go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.60.0
+#8 19.09 go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20250311190419-81fb87f6b8bf
+#8 19.14 go: downloading github.com/go-openapi/jsonpointer v0.21.1
+#8 19.16 go: downloading github.com/go-openapi/jsonreference v0.21.0
+#8 19.16 go: downloading github.com/mailru/easyjson v0.9.0
+#8 19.20 go: downloading github.com/go-openapi/validate v0.24.0
+#8 19.22 go: downloading github.com/docker/go-units v0.5.0
+#8 19.24 go: downloading github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2
+#8 19.27 go: downloading github.com/mitchellh/mapstructure v1.5.0
+#8 19.30 go: downloading github.com/oklog/ulid v1.3.1
+#8 19.32 go: downloading go.mongodb.org/mongo-driver v1.17.3
+#8 19.94 go: downloading github.com/charmbracelet/bubbles v0.20.0
+#8 19.97 go: downloading github.com/charmbracelet/bubbletea v1.3.4
+#8 19.97 go: downloading github.com/charmbracelet/lipgloss v1.0.0
+#8 20.03 go: downloading github.com/google/shlex v0.0.0-20191202100458-e7afc7fbc510
+#8 20.04 go: downloading github.com/jedib0t/go-pretty/v6 v6.6.7
+#8 20.10 go: downloading github.com/mattn/go-ieproxy v0.0.12
+#8 20.10 go: downloading github.com/minio/colorjson v1.0.8
+#8 20.13 go: downloading github.com/minio/filepath v1.0.0
+#8 20.13 go: downloading github.com/muesli/reflow v0.3.0
+#8 20.15 go: downloading github.com/muesli/termenv v0.16.0
+#8 20.15 go: downloading github.com/olekukonko/tablewriter v0.0.5
+#8 20.18 go: downloading github.com/posener/complete v1.2.3
+#8 20.22 go: downloading github.com/tidwall/gjson v1.18.0
+#8 20.22 go: downloading github.com/vbauerster/mpb/v8 v8.9.3
+#8 20.27 go: downloading golang.org/x/text v0.24.0
+#8 20.27 go: downloading github.com/matttproud/golang_protobuf_extensions v1.0.4
+#8 20.31 go: downloading go.uber.org/multierr v1.11.0
+#8 20.34 go: downloading github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc
+#8 20.37 go: downloading github.com/eapache/go-resiliency v1.7.0
+#8 20.39 go: downloading github.com/eapache/go-xerial-snappy v0.0.0-20230731223053-c322873962e3
+#8 20.43 go: downloading github.com/eapache/queue v1.1.0
+#8 20.46 go: downloading github.com/hashicorp/go-multierror v1.1.1
+#8 20.49 go: downloading github.com/jcmturner/gofork v1.7.6
+#8 20.52 go: downloading github.com/jcmturner/gokrb5/v8 v8.4.4
+#8 20.67 go: downloading github.com/Azure/go-ntlmssp v0.0.0-20221128193559-754e69321358
+#8 20.70 go: downloading github.com/go-asn1-ber/asn1-ber v1.5.7
+#8 20.75 go: downloading github.com/gorilla/websocket v1.5.3
+#8 20.82 go: downloading filippo.io/edwards25519 v1.1.0
+#8 20.86 go: downloading github.com/nats-io/nuid v1.0.1
+#8 20.88 go: downloading github.com/golang/snappy v1.0.0
+#8 20.92 go: downloading github.com/xdg/stringprep v1.0.3
+#8 20.97 go: downloading github.com/gobwas/httphead v0.1.0
+#8 21.00 go: downloading github.com/gobwas/pool v0.2.1
+#8 21.03 go: downloading github.com/nats-io/nkeys v0.4.10
+#8 21.21 go: downloading github.com/minio/csvparser v1.0.0
+#8 21.24 go: downloading github.com/fraugster/parquet-go v0.12.0
+#8 21.40 go: downloading github.com/alecthomas/participle v0.7.1
+#8 21.48 go: downloading github.com/lestrrat-go/option v1.0.1
+#8 21.51 go: downloading github.com/lestrrat-go/iter v1.0.2
+#8 21.54 go: downloading github.com/lestrrat-go/blackmagic v1.0.2
+#8 21.56 go: downloading github.com/lestrrat-go/httprc v1.0.6
+#8 21.60 go: downloading github.com/tklauser/numcpus v0.10.0
+#8 21.63 go: downloading github.com/coreos/go-semver v0.3.1
+#8 21.70 go: downloading github.com/google/s2a-go v0.1.9
+#8 22.07 go: downloading github.com/golang-jwt/jwt/v5 v5.2.2
+#8 22.10 go: downloading github.com/go-logr/logr v1.4.2
+#8 22.13 go: downloading go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.59.0
+#8 22.15 go: downloading github.com/go-logr/stdr v1.2.2
+#8 22.17 go: downloading go.opentelemetry.io/auto/sdk v1.1.0
+#8 22.18 go: downloading github.com/felixge/httpsnoop v1.0.4
+#8 22.20 go: downloading github.com/googleapis/enterprise-certificate-proxy v0.3.5
+#8 22.21 go: downloading github.com/envoyproxy/go-control-plane/envoy v1.32.4
+#8 22.94 go: downloading github.com/josharian/intern v1.0.0
+#8 22.94 go: downloading github.com/charmbracelet/x/ansi v0.8.0
+#8 22.96 go: downloading github.com/charmbracelet/x/term v0.2.1
+#8 22.98 go: downloading github.com/muesli/ansi v0.0.0-20230316100256-276c6243b2f6
+#8 22.98 go: downloading github.com/muesli/cancelreader v0.2.2
+#8 23.00 go: downloading github.com/juju/ratelimit v1.0.2
+#8 23.01 go: downloading github.com/aymanbagabas/go-osc52/v2 v2.0.1
+#8 23.03 go: downloading github.com/lucasb-eyer/go-colorful v1.2.0
+#8 23.07 go: downloading github.com/tidwall/match v1.1.1
+#8 23.08 go: downloading github.com/tidwall/pretty v1.2.1
+#8 23.10 go: downloading github.com/acarl005/stripansi v0.0.0-20180116102854-5a71ef0e047d
+#8 23.11 go: downloading github.com/VividCortex/ewma v1.2.0
+#8 23.12 go: downloading github.com/prometheus/prometheus v0.303.0
+#8 23.13 go: downloading github.com/hashicorp/errwrap v1.1.0
+#8 23.16 go: downloading github.com/jcmturner/dnsutils/v2 v2.0.0
+#8 23.18 go: downloading github.com/hashicorp/go-uuid v1.0.3
+#8 23.21 go: downloading github.com/apache/thrift v0.21.0
+#8 24.24 go: downloading github.com/lestrrat-go/httpcc v1.0.1
+#8 24.27 go: downloading github.com/cncf/xds/go v0.0.0-20250121191232-2f005788dc42
+#8 24.34 go: downloading github.com/envoyproxy/protoc-gen-validate v1.2.1
+#8 24.42 go: downloading github.com/jcmturner/rpc/v2 v2.0.3
+#8 24.45 go: downloading cel.dev/expr v0.22.0
+#8 24.50 go: downloading github.com/jcmturner/aescts/v2 v2.0.0
+#8 DONE 318.9s
+
+#9 [build 3/3] RUN go install github.com/minio/mc@RELEASE.2025-04-16T18-13-26Z
+#9 2.538 go: downloading github.com/minio/mc v0.0.0-20250416181326-b00526b153a3
+#9 3.192 go: downloading github.com/minio/madmin-go/v3 v3.0.107-0.20250415152934-4b504b82db63
+#9 4.099 go: downloading google.golang.org/genproto/googleapis/api v0.0.0-20250311173030-29e43e6258d7
+#9 4.111 go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20250303144028-a0af3efb3deb
+#9 DONE 30.7s
+
+#10 [stage-1 3/4] COPY --from=build /out/minio /usr/local/bin/minio
+#10 DONE 0.6s
+
+#11 [stage-1 4/4] COPY --from=build /out/mc /usr/local/bin/mc
+#11 DONE 0.3s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 10.6s done
+#12 exporting manifest sha256:ebac579c2b046cd021b04b78f0c91365e65e7f2f601cd58bd811575b733cba42 done
+#12 exporting config sha256:2373f95773114007ec07e70e1fc1f7addf44c37abf2836e37ee37038e8ccf158 done
+#12 exporting attestation manifest sha256:101ff68e15d096a4c3507b090831d46e181d6ce42e7f06f847fbc63d03d90254 0.0s done
+#12 exporting manifest list sha256:efc96b4fc5b1d7f21c46569cb0650f2628560a20700e6d2786400a842b1788e2 0.0s done
+#12 naming to docker.io/library/seclab-minio:2025-04-22 done
+#12 unpacking to docker.io/library/seclab-minio:2025-04-22
+#12 unpacking to docker.io/library/seclab-minio:2025-04-22 1.9s done
+#12 DONE 12.6s
+sh: 1: source: not found
+8d9d055b75fc1570974bec4e6fa6b25565c1a79321fec8e06c6cfadb54d821e3
+curl: (56) Recv failure: Connection reset by peer
+Added `local` successfully.
+Bucket created successfully `local/finance-reports`.
+Bucket created successfully `local/app-logs`.
+Auto encryption configuration has been set successfully for local/finance-reports
+`/tmp/q1-report.csv` -> `local/finance-reports/q1-report.csv`
+┌───────┬─────────────┬──────────┬────────────┐
+│ Total │ Transferred │ Duration │ Speed      │
+│ 51 B  │ 51 B        │ 00m00s   │ 3.77 KiB/s │
+└───────┴─────────────┴──────────┴────────────┘
+Added user `analyst` successfully.
+Created policy `finance-readonly` successfully.
+Attached Policies: [finance-readonly]
+To User: analyst
+Added user `app-writer` successfully.
+Created policy `app-writer` successfully.
+Attached Policies: [app-writer]
+To User: app-writer
+Unable to find image 'openbao/openbao:2.1.0' locally
+2.1.0: Pulling from openbao/openbao
+5c8d23d59ade: Pulling fs layer
+814acd28e9b2: Pulling fs layer
+a86b64afefdf: Pulling fs layer
+b603aab9647f: Pulling fs layer
+da9db072f522: Pulling fs layer
+4bafcdd3ed26: Pulling fs layer
+28e9a352de3b: Pulling fs layer
+f33b546cca87: Pulling fs layer
+b603aab9647f: Download complete
+5c8d23d59ade: Download complete
+4bafcdd3ed26: Download complete
+a86b64afefdf: Download complete
+da9db072f522: Download complete
+28e9a352de3b: Download complete
+f33b546cca87: Download complete
+4bafcdd3ed26: Pull complete
+da9db072f522: Pull complete
+28e9a352de3b: Pull complete
+a86b64afefdf: Pull complete
+814acd28e9b2: Download complete
+b603aab9647f: Pull complete
+f33b546cca87: Pull complete
+814acd28e9b2: Pull complete
+5c8d23d59ade: Pull complete
+Digest: sha256:7de07aa6df3937d44c96c2d65c188b2d4a70546f2a764ad4510301305af6a223
+Status: Downloaded newer image for openbao/openbao:2.1.0
+95eebf0a989f694005b2a52d8eb32cc56ca8d6f1d8492eb16e82f954424b2c62
+curl: (52) Empty reply from server
+Success! Enabled the file audit device at: file/
+=== Secret Path ===
+secret/data/shop/db
+
+======= Metadata =======
+Key                Value
+---                -----
+created_time       2026-12-20T10:11:25.399805426Z
+custom_metadata    <nil>
+deletion_time      n/a
+destroyed          false
+version            1
+====== Secret Path ======
+secret/data/finance/bank
+
+======= Metadata =======
+Key                Value
+---                -----
+created_time       2026-12-20T10:11:25.534938681Z
+custom_metadata    <nil>
+deletion_time      n/a
+destroyed          false
+version            1
+Success! Enabled the transit secrets engine at: transit/
+Key                       Value
+---                       -----
+allow_plaintext_backup    false
+auto_rotate_period        0s
+deletion_allowed          false
+derived                   false
+exportable                false
+imported_key              false
+keys                      map[1:1797761485]
+latest_version            1
+min_available_version     0
+min_decryption_version    1
+min_encryption_version    0
+name                      shop-key
+soft_deleted              false
+supports_decryption       true
+supports_derivation       true
+supports_encryption       true
+supports_signing          false
+type                      aes256-gcm96
+Success! Uploaded policy: shop-app
+Success! Enabled approle auth method at: approle/
+Success! Data written to: auth/approle/role/shop-app
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 593B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-alpine3.20
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 641B done
+#4 DONE 0.1s
+
+#5 [1/6] FROM docker.io/library/python:3.12-alpine3.20@sha256:25849f9599e06dfe4d11b552e06f5ac4cc2ad342054eb81f7877e611f6f87c66
+#5 resolve docker.io/library/python:3.12-alpine3.20@sha256:25849f9599e06dfe4d11b552e06f5ac4cc2ad342054eb81f7877e611f6f87c66 0.0s done
+#5 DONE 0.1s
+
+#5 [1/6] FROM docker.io/library/python:3.12-alpine3.20@sha256:25849f9599e06dfe4d11b552e06f5ac4cc2ad342054eb81f7877e611f6f87c66
+#5 sha256:1d7a63b094ee269ef952d5db0120848504eae8e5a17c28267080178878fe7efc 249B / 249B 0.0s done
+#5 sha256:0a9a5dfd008f05ebc27e4790db0709a29e527690c21bcbcd01481eaeb6bb49dc 3.63MB / 3.63MB 0.1s done
+#5 sha256:1799ce2dd17e35796abb5baa5ebd092f2e3acebfafbd180f0e07c2403e9209a7 459.80kB / 459.80kB 0.1s done
+#5 extracting sha256:0a9a5dfd008f05ebc27e4790db0709a29e527690c21bcbcd01481eaeb6bb49dc
+#5 sha256:8be8a68a3e49fec0b56794e7483db21dd3d7adf6591594deaa58e270f22f976a 13.55MB / 13.55MB 0.3s done
+#5 extracting sha256:0a9a5dfd008f05ebc27e4790db0709a29e527690c21bcbcd01481eaeb6bb49dc 0.2s done
+#5 extracting sha256:1799ce2dd17e35796abb5baa5ebd092f2e3acebfafbd180f0e07c2403e9209a7 0.1s done
+#5 DONE 0.7s
+
+#5 [1/6] FROM docker.io/library/python:3.12-alpine3.20@sha256:25849f9599e06dfe4d11b552e06f5ac4cc2ad342054eb81f7877e611f6f87c66
+#5 extracting sha256:8be8a68a3e49fec0b56794e7483db21dd3d7adf6591594deaa58e270f22f976a
+#5 extracting sha256:8be8a68a3e49fec0b56794e7483db21dd3d7adf6591594deaa58e270f22f976a 0.6s done
+#5 DONE 1.3s
+
+#5 [1/6] FROM docker.io/library/python:3.12-alpine3.20@sha256:25849f9599e06dfe4d11b552e06f5ac4cc2ad342054eb81f7877e611f6f87c66
+#5 extracting sha256:1d7a63b094ee269ef952d5db0120848504eae8e5a17c28267080178878fe7efc 0.0s done
+#5 DONE 1.3s
+
+#6 [2/6] RUN apk upgrade --no-cache     && addgroup -g 10001 app     && adduser -u 10001 -G app -S -D app
+#6 0.292 fetch https://dl-cdn.alpinelinux.org/alpine/v3.20/main/x86_64/APKINDEX.tar.gz
+#6 0.379 fetch https://dl-cdn.alpinelinux.org/alpine/v3.20/community/x86_64/APKINDEX.tar.gz
+#6 0.729 Upgrading critical system libraries and apk-tools:
+#6 0.729 (1/1) Upgrading apk-tools (2.14.4-r1 -> 2.14.14-r0)
+#6 0.736 Executing busybox-1.36.1-r29.trigger
+#6 0.834 Continuing the upgrade transaction with new apk-tools:
+#6 0.840 fetch https://dl-cdn.alpinelinux.org/alpine/v3.20/main/x86_64/APKINDEX.tar.gz
+#6 0.924 fetch https://dl-cdn.alpinelinux.org/alpine/v3.20/community/x86_64/APKINDEX.tar.gz
+#6 1.293 (1/13) Upgrading musl (1.2.5-r1 -> 1.2.5-r4)
+#6 1.305 (2/13) Upgrading libcrypto3 (3.3.3-r0 -> 3.3.7-r0)
+#6 1.346 (3/13) Upgrading xz-libs (5.6.2-r1 -> 5.8.3-r0)
+#6 1.352 (4/13) Upgrading libssl3 (3.3.3-r0 -> 3.3.7-r0)
+#6 1.364 (5/13) Upgrading sqlite-libs (3.45.3-r2 -> 3.45.3-r3)
+#6 1.383 (6/13) Upgrading zlib (1.3.1-r1 -> 1.3.2-r0)
+#6 1.386 (7/13) Upgrading busybox (1.36.1-r29 -> 1.36.1-r31)
+#6 1.401 Executing busybox-1.36.1-r31.post-upgrade
+#6 1.442 (8/13) Upgrading ssl_client (1.36.1-r29 -> 1.36.1-r31)
+#6 1.447 (9/13) Upgrading busybox-binsh (1.36.1-r29 -> 1.36.1-r31)
+#6 1.450 (10/13) Upgrading ca-certificates-bundle (20241121-r1 -> 20261020-r0)
+#6 1.455 (11/13) Upgrading ca-certificates (20241121-r1 -> 20261020-r0)
+#6 1.472 (12/13) Upgrading musl-utils (1.2.5-r1 -> 1.2.5-r4)
+#6 1.476 (13/13) Upgrading tzdata (2025b-r0 -> 2026b-r0)
+#6 1.531 Executing busybox-1.36.1-r31.trigger
+#6 1.536 Executing ca-certificates-20261020-r0.trigger
+#6 1.570 OK: 15 MiB in 36 packages
+#6 DONE 1.9s
+
+#7 [3/6] WORKDIR /app
+#7 DONE 0.0s
+
+#8 [4/6] COPY requirements.txt .
+#8 DONE 0.0s
+
+#9 [5/6] RUN pip install --no-cache-dir --upgrade pip && pip install --no-cache-dir -r requirements.txt
+#9 2.794 Requirement already satisfied: pip in /usr/local/lib/python3.12/site-packages (25.0.1)
+#9 2.862 Collecting pip
+#9 2.890   Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+#9 2.898 Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+#9 2.925    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 132.4 MB/s eta 0:00:00
+#9 2.957 Installing collected packages: pip
+#9 2.957   Attempting uninstall: pip
+#9 2.961     Found existing installation: pip 25.0.1
+#9 3.018     Uninstalling pip-25.0.1:
+#9 3.154       Successfully uninstalled pip-25.0.1
+#9 4.971 Successfully installed pip-26.3.1
+#9 4.972 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 6.929 Collecting flask==3.1.0 (from -r requirements.txt (line 1))
+#9 6.983   Downloading flask-3.1.0-py3-none-any.whl.metadata (2.7 kB)
+#9 7.021 Collecting werkzeug==3.1.3 (from -r requirements.txt (line 2))
+#9 7.035   Downloading werkzeug-3.1.3-py3-none-any.whl.metadata (3.7 kB)
+#9 7.063 Collecting gunicorn==23.0.0 (from -r requirements.txt (line 3))
+#9 7.069   Downloading gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+#9 7.095 Collecting Jinja2>=3.1.2 (from flask==3.1.0->-r requirements.txt (line 1))
+#9 7.101   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#9 7.116 Collecting itsdangerous>=2.2 (from flask==3.1.0->-r requirements.txt (line 1))
+#9 7.122   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#9 7.152 Collecting click>=8.1.3 (from flask==3.1.0->-r requirements.txt (line 1))
+#9 7.158   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#9 7.184 Collecting blinker>=1.9 (from flask==3.1.0->-r requirements.txt (line 1))
+#9 7.190   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#9 7.334 Collecting MarkupSafe>=2.1.1 (from werkzeug==3.1.3->-r requirements.txt (line 2))
+#9 7.340   Downloading markupsafe-3.0.4-cp312-cp312-musllinux_1_2_x86_64.whl.metadata (2.7 kB)
+#9 7.369 Collecting packaging (from gunicorn==23.0.0->-r requirements.txt (line 3))
+#9 7.374   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#9 7.388 Downloading flask-3.1.0-py3-none-any.whl (102 kB)
+#9 7.398 Downloading werkzeug-3.1.3-py3-none-any.whl (224 kB)
+#9 7.406 Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+#9 7.412 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#9 7.417 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#9 7.422 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#9 7.427 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#9 7.433 Downloading markupsafe-3.0.4-cp312-cp312-musllinux_1_2_x86_64.whl (23 kB)
+#9 7.437 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#9 7.648 Installing collected packages: packaging, MarkupSafe, itsdangerous, click, blinker, werkzeug, Jinja2, gunicorn, flask
+#9 8.929 
+#9 8.932 Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 blinker-1.9.0 click-8.5.1 flask-3.1.0 gunicorn-23.0.0 itsdangerous-2.2.0 packaging-26.4 werkzeug-3.1.3
+#9 8.933 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 DONE 9.2s
+
+#10 [6/6] COPY app.py .
+#10 DONE 0.1s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 1.6s done
+#11 exporting manifest sha256:6c19bd3d47088524e21f26f80b556b2b300acea61dab1798cca7e253a196d183
+#11 exporting manifest sha256:6c19bd3d47088524e21f26f80b556b2b300acea61dab1798cca7e253a196d183 0.0s done
+#11 exporting config sha256:c55fa09e50565acd258ff499f52bf695421b15df37297b581ec5232eb17d3a58 0.0s done
+#11 exporting attestation manifest sha256:fc29db31138b9ae1179a36e3bdccb8363fbf58e9fc5d67414d90a0eacae31ff5 0.0s done
+#11 exporting manifest list sha256:df14206f0ec65409c9c89a757e2c56ab085c2e6e51b514443eb826c2557131d1 0.0s done
+#11 naming to docker.io/library/shop-api:1.0 done
+#11 unpacking to docker.io/library/shop-api:1.0
+#11 unpacking to docker.io/library/shop-api:1.0 0.7s done
+#11 DONE 2.4s
