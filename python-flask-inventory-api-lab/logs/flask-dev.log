@@ -1,0 +1,11 @@
+ * Serving Flask app 'wsgi'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [20/Dec/2026 11:46:51] "GET /report HTTP/1.1" 200 -
+[2026-12-20 11:46:51,894] INFO in routes: Created item id=6 name=<script>alert(1)</script>
+127.0.0.1 - - [20/Dec/2026 11:46:51] "[35m[1mPOST /api/items HTTP/1.1[0m" 201 -
+127.0.0.1 - - [20/Dec/2026 11:46:51] "GET /report HTTP/1.1" 200 -
+[2026-12-20 11:46:51,938] INFO in routes: Deleted item id=6
+127.0.0.1 - - [20/Dec/2026 11:46:51] "[35m[1mDELETE /api/items/6 HTTP/1.1[0m" 204 -

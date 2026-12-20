@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Stock Report{% endblock %}
+{% block heading %}Stock Report{% endblock %}
+{% block content %}
+<p>Items: {{ items|length }} | Total units: {{ total }} | Low-stock threshold: {{ threshold }}</p>
+{% if not items %}
+<p>No items in inventory.</p>
+{% else %}
+<table>
+<tr><th>ID</th><th>Name</th><th>Category</th><th>Quantity</th><th>Location</th></tr>
+{% for item in items %}
+{% set low = item.quantity < threshold %}
+<tr{% if low %} class="low-stock"{% endif %}>
+<td>{{ item.id }}</td>
+<td>{{ item.name }}</td>
+<td>{{ item.category }}</td>
+<td>{{ item.quantity }}{% if low %} LOW{% endif %}</td>
+<td>{{ item.location }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endif %}
+{% endblock %}

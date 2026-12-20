@@ -1,0 +1,41 @@
+[2026-12-20 11:47:30 +0000] [23654] [INFO] Starting gunicorn 22.0.0
+[2026-12-20 11:47:30 +0000] [23654] [INFO] Listening at: http://127.0.0.1:8000 (23654)
+[2026-12-20 11:47:30 +0000] [23654] [INFO] Using worker: sync
+[2026-12-20 11:47:30 +0000] [23656] [INFO] Booting worker with pid: 23656
+[2026-12-20 11:47:30 +0000] [23657] [INFO] Booting worker with pid: 23657
+[2026-12-20 11:47:30 +0000] [23658] [INFO] Booting worker with pid: 23658
+[2026-12-20 11:47:32 +0000] [23654] [INFO] Handling signal: hup
+[2026-12-20 11:47:32 +0000] [23654] [INFO] Hang up: Master
+[2026-12-20 11:47:32 +0000] [23656] [INFO] Worker exiting (pid: 23656)
+[2026-12-20 11:47:32 +0000] [23737] [INFO] Booting worker with pid: 23737
+[2026-12-20 11:47:32 +0000] [23657] [INFO] Worker exiting (pid: 23657)
+[2026-12-20 11:47:32 +0000] [23736] [INFO] Booting worker with pid: 23736
+[2026-12-20 11:47:32 +0000] [23658] [INFO] Worker exiting (pid: 23658)
+[2026-12-20 11:47:32 +0000] [23738] [INFO] Booting worker with pid: 23738
+[2026-12-20 11:47:33 +0000] [23654] [INFO] Handling signal: term
+[2026-12-20 11:47:33 +0000] [23736] [INFO] Worker exiting (pid: 23736)
+[2026-12-20 11:47:34 +0000] [23737] [INFO] Worker exiting (pid: 23737)
+[2026-12-20 11:47:34 +0000] [23738] [INFO] Worker exiting (pid: 23738)
+[2026-12-20 11:47:34 +0000] [23654] [INFO] Shutting down: Master
+[2026-12-20 11:48:09 +0000] [24682] [INFO] Starting gunicorn 22.0.0
+[2026-12-20 11:48:09 +0000] [24682] [INFO] Listening at: http://127.0.0.1:8000 (24682)
+[2026-12-20 11:48:09 +0000] [24682] [INFO] Using worker: sync
+[2026-12-20 11:48:09 +0000] [24685] [INFO] Booting worker with pid: 24685
+[2026-12-20 11:48:09 +0000] [24686] [INFO] Booting worker with pid: 24686
+[2026-12-20 11:48:09 +0000] [24687] [INFO] Booting worker with pid: 24687
+[2026-12-20 11:48:11 +0000] [24682] [INFO] Handling signal: hup
+[2026-12-20 11:48:11 +0000] [24682] [INFO] Hang up: Master
+[2026-12-20 11:48:11 +0000] [24768] [INFO] Booting worker with pid: 24768
+[2026-12-20 11:48:11 +0000] [24769] [INFO] Booting worker with pid: 24769
+[2026-12-20 11:48:11 +0000] [24686] [INFO] Worker exiting (pid: 24686)
+[2026-12-20 11:48:11 +0000] [24770] [INFO] Booting worker with pid: 24770
+[2026-12-20 11:48:11 +0000] [24687] [INFO] Worker exiting (pid: 24687)
+[2026-12-20 11:48:11 +0000] [24685] [INFO] Worker exiting (pid: 24685)
+[2026-12-20 11:48:11 +0000] [24682] [ERROR] Worker (pid:24686) was sent SIGTERM!
+[2026-12-20 11:48:11 +0000] [24682] [INFO] Handling signal: term
+[2026-12-20 11:48:11 +0000] [24682] [ERROR] Worker (pid:24687) was sent SIGTERM!
+[2026-12-20 11:48:11 +0000] [24682] [ERROR] Worker (pid:24685) was sent SIGTERM!
+[2026-12-20 11:48:12 +0000] [24769] [INFO] Worker exiting (pid: 24769)
+[2026-12-20 11:48:12 +0000] [24770] [INFO] Worker exiting (pid: 24770)
+[2026-12-20 11:48:12 +0000] [24768] [INFO] Worker exiting (pid: 24768)
+[2026-12-20 11:48:13 +0000] [24682] [INFO] Shutting down: Master
