@@ -1,0 +1,22 @@
+logging:
+  level: INFO
+  file: logs/opstool.log
+logs:
+  default_file: data/access.log
+  top: 3
+  report_dir: reports
+  alert_threshold: 5.0
+api:
+  base_url: http://127.0.0.1:8080
+  timeout: 2
+  retries: 3
+  backoff: 0.3
+ssh:
+  hosts:
+    - name: target1
+      host: 127.0.0.1
+      port: 2222
+      user: ops
+      key: ~/.ssh/opstool_ed25519
+docker:
+  label: opstool.managed=true

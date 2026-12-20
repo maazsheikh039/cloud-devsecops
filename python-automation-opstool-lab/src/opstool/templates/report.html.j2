@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>opstool log report {{ source }}</title></head>
+<body>
+<h1>Access log report</h1>
+<p>Source: {{ source }} | Generated: {{ generated }}</p>
+<p>Lines: {{ summary.total_lines }} (parsed {{ summary.parsed }}, malformed {{ summary.malformed }})</p>
+{% if summary.error_rate_5xx > threshold %}
+<p class="alert">ALERT: 5xx error rate {{ summary.error_rate_5xx }}% exceeds {{ threshold }}%</p>
+{% else %}
+<p class="ok">OK: 5xx error rate {{ summary.error_rate_5xx }}%</p>
+{% endif %}
+<h2>Status codes</h2>
+<table>
+<tr><th>Status</th><th>Count</th></tr>
+{% for code, count in summary.status_counts.items() %}
+<tr><td>{{ code }}</td><td>{{ count }}</td></tr>
+{% endfor %}
+</table>
+<h2>Top client IPs</h2>
+<ol>
+{% for ip, count in summary.top_ips %}
+<li>{{ ip }} ({{ count }} requests)</li>
+{% endfor %}
+</ol>
+</body>
+</html>
